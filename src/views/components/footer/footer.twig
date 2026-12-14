@@ -1,0 +1,40 @@
+<footer class="store-footer">
+    <div class="container py-12 lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="lg:col-span-2 max-w-md">
+            <a href="{{ link('/') }}" class="inline-block mb-4">
+                <h3 class="text-xl font-bold">{{ store.name }}</h3>
+            </a>
+            {% if store.description %}
+                <div class="footer-text leading-7 mb-6">{{ store.description|raw }}</div>
+            {% endif %}
+            <salla-social class="block mb-6"></salla-social>
+            <div class="flex flex-wrap items-end gap-4">
+                <salla-trust-badges {{ theme.settings.get('footer_is_dark', true) ? 'dark' : '' }}></salla-trust-badges>
+                {% if store.settings.tax.number %}
+                    <div>
+                        <p class="text-sm footer-text mb-1">{{ trans('common.elements.tax_number') }}</p>
+                        <b class="text-sm">{{ store.settings.tax.number }}</b>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div>
+            <h3 class="footer-title">{{ trans('blocks.footer.pages_links') }}</h3>
+            <salla-menu source="footer" with-cookie-preferences></salla-menu>
+        </div>
+
+        <div>
+            <h3 class="footer-title">{{ trans('blocks.footer.contact_us') }}</h3>
+            <salla-contacts hide-title></salla-contacts>
+            <salla-apps-icons class="block mt-6"></salla-apps-icons>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
+            <span class="text-sm">{% hook copyright %}</span>
+            <salla-payments></salla-payments>
+        </div>
+    </div>
+</footer>

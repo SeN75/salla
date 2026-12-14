@@ -1,0 +1,22 @@
+/*
+ * تخصيص مكونات Twilight (salla-*) لتتوافق مع هوية الثيم.
+ * المكونات تقرأ متغيرات CSS العامة، فنكتفي بتعديلات بسيطة هنا.
+ */
+@layer components {
+    :root {
+        --infinite-scroll-btn-bg: var(--color-primary);
+    }
+
+    salla-breadcrumb {
+        @apply text-sm text-muted;
+    }
+
+    salla-add-product-button,
+    salla-add-product-button .s-button-element {
+        @apply w-full;
+    }
+
+    salla-quantity-input .s-quantity-input-container {
+        @apply h-full rounded border-line;
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "blocks": {
+    "header": {
+      "cart": "السلة",
+      "open_menu": "فتح القائمة",
+      "skip_to_content": "تخطَّ إلى المحتوى"
+    },
+    "footer": {
+      "pages_links": "روابط مهمة",
+      "contact_us": "تواصل معنا",
+      "about_store": "عن المتجر",
+      "rights": "جميع الحقوق محفوظة"
+    },
+    "home": {
+      "display_all": "عرض الكل",
+      "latest_products": "وصل حديثاً",
+      "what_customers_say": "ماذا يقول عملاؤنا"
+    }
+  },
+  "pages": {
+    "cart": {
+      "cart_options": "خيارات السلة",
+      "continue_shopping": "متابعة التسوق"
+    },
+    "order": {
+      "option_name": "الخيار",
+      "option_content": "المحتوى",
+      "items": "المنتجات"
+    },
+    "thank_you": {
+      "order_received": "شكراً لتسوقك معنا، جارٍ تجهيز طلبك",
+      "contact_us": "عندك سؤال أو استفسار؟ يسعدنا تواصلك معنا"
+    },
+    "not_found": {
+      "title": "الصفحة غير موجودة"
+    },
+    "products": {
+      "description": "وصف المنتج"
+    }
+  }
+}

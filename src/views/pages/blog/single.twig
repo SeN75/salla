@@ -1,0 +1,56 @@
+{#
+| article.title      | string        |              |
+| article.body       | string *HTML  |              |
+| article.image      | object        | url, alt     |
+| article.has_image  | bool          |              |
+| article.created_at | ?Date         |              |
+| article.author     | object        | name, url    |
+| article.tags[]     | BlogTag[]     | name, url    |
+| article.related[]  | Article[]     |              |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container pb-16">
+        {% include 'pages.partials.breadcrumbs' %}
+        <article class="max-w-3xl mx-auto">
+            <header class="mb-6">
+                <h1 class="text-2xl md:text-3xl font-bold leading-snug mb-3">{{ article.title }}</h1>
+                <div class="flex items-center gap-4 text-sm text-muted">
+                    <span class="inline-flex items-center gap-1"><i class="sicon-calendar-date"></i>{{ article.created_at|date }}</span>
+                    <a href="{{ article.author.url }}" class="inline-flex items-center gap-1"><i class="sicon-user"></i>{{ article.author.name }}</a>
+                </div>
+            </header>
+
+            {% if article.has_image %}
+                <img src="{{ article.image.url }}" alt="{{ article.image.alt ?: article.title }}" class="w-full rounded-card mb-8" loading="eager">
+            {% endif %}
+
+            <div class="content-entry">{{ article.body|raw }}</div>
+
+            {% if article.tags|length %}
+                <div class="flex flex-wrap gap-2 mt-8">
+                    {% for tag in article.tags %}
+                        <a href="{{ tag.url }}" class="chip"># {{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <salla-social-share class="block mt-6"></salla-social-share>
+            <salla-comments item-id="{{ article.id }}" type="blog" class="block mt-10"></salla-comments>
+        </article>
+
+        {% if article.related|length %}
+            <section class="mt-16">
+                <h2 class="section-title mb-6">{{ trans('pages.blog_articles.related') }}</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for item in article.related %}
+                        <a href="{{ item.url }}" class="card card--hover p-0 overflow-hidden block">
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}" class="w-full aspect-[16/10] object-cover bg-sand" loading="lazy">
+                            <h3 class="p-4 font-bold leading-7">{{ item.title }}</h3>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

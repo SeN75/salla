@@ -1,0 +1,141 @@
+{#
+| Variable                        | Type       | Description                          |
+|---------------------------------|------------|--------------------------------------|
+| cart.items[]                    | CartItem[] | id, url, product_name, product_image, quantity, price, total, is_available |
+| cart.options                    | array      | خيارات على مستوى السلة               |
+| cart.free_shipping_bar          | ?object    | percent, remaining, has_free_shipping |
+| loyalty                         | ?object    | نظام الولاء                          |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container">
+        {% include 'pages.partials.breadcrumbs' %}
+        <h1 class="page-title mb-6">{{ trans('blocks.header.cart') }}</h1>
+        <salla-conditional-offer></salla-conditional-offer>
+
+        <div class="flex flex-col lg:flex-row items-start gap-6 lg:gap-8 pb-24">
+            <div class="flex-1 w-full min-w-0 space-y-4">
+                {% hook 'cart:items.start' %}
+
+                {% for item in cart.items %}
+                    <form id="item-{{ item.id }}" onchange="salla.form.onChange('cart.updateItem', event)">
+                        <section class="card cart-item">
+                            <input type="hidden" name="id" value="{{ item.id }}">
+                            <div class="flex gap-4">
+                                <a href="{{ item.url }}" class="shrink-0">
+                                    <img src="{{ item.product_image }}" alt="{{ item.product_name }}"
+                                         class="w-24 h-24 rounded object-cover bg-sand"
+                                         loading="{{ loop.first ? 'eager' : 'lazy' }}">
+                                </a>
+                                <div class="flex-1 min-w-0">
+                                    <h2 class="font-bold leading-7 mb-1 pe-8"><a href="{{ item.url }}">{{ item.product_name }}</a></h2>
+                                    <div class="flex flex-wrap items-center gap-2 text-sm">
+                                        <span class="item-price {{ item.has_discount ? 'text-danger font-bold' : 'text-muted' }}">{{ item.price|money }}</span>
+                                        <span class="item-original-price line-through text-muted {{ item.is_on_sale ? '' : 'hidden' }}">{{ item.original_price|money }}</span>
+                                    </div>
+                                    <salla-cart-item-offers quantity="{{ item.quantity }}" item-id="{{ item.id }}"
+                                                            product-price="{{ item.product_price }}"
+                                                            offers="{{ item.detailed_offers|json_encode }}"></salla-cart-item-offers>
+
+                                    <div class="flex items-center justify-between gap-4 mt-4">
+                                        {% if item.type == 'donating' %}
+                                            <span></span>
+                                        {% elseif item.is_hidden_quantity %}
+                                            <input type="hidden" name="quantity" value="{{ item.quantity }}">
+                                            <span>{{ item.quantity }}</span>
+                                        {% else %}
+                                            <salla-quantity-input cart-item-id="{{ item.id }}" max="{{ item.max_quantity }}"
+                                                                  value="{{ item.quantity }}" name="quantity"></salla-quantity-input>
+                                        {% endif %}
+                                        {% set item_total = item.detailed_offers|length > 0 ? item.total_special_price|money : item.total|money %}
+                                        <p class="font-bold text-primary">
+                                            <span class="text-muted font-normal text-sm">{{ trans('pages.cart.total') }}:</span>
+                                            <span class="item-total">{{ item.is_available ? item_total : trans('pages.cart.out_of_stock') }}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% include 'pages.partials.product.options' with {product: item} %}
+
+                            <salla-button type="button" shape="icon" size="small" color="danger" fill="none"
+                                          class="cart-item__remove" aria-label="remove"
+                                          onclick="salla.cart.deleteItem('{{ item.id }}').then(() => document.querySelector('#item-{{ item.id }}').remove())">
+                                <i class="sicon-cancel"></i>
+                            </salla-button>
+                        </section>
+                    </form>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="sicon-shopping-bag"></i>
+                        <p>{{ trans('pages.cart.empty_cart') }}</p>
+                        <a href="{{ link('/') }}" class="btn btn--primary">{{ trans('common.elements.back_home') }}</a>
+                    </div>
+                {% endfor %}
+
+                {% if cart.options|length %}
+                    {% for product_option in cart.options %}
+                        <form id="item-{{ product_option.id }}" onchange="salla.form.onChange('cart.updateItem', event)" class="card">
+                            <input type="hidden" name="id" value="{{ product_option.id }}">
+                            <input type="hidden" name="quantity" value="{{ product_option.quantity }}">
+                            {% include 'pages.partials.product.options' with {product: product_option} %}
+                        </form>
+                    {% endfor %}
+                {% endif %}
+
+                <salla-offer></salla-offer>
+                {% hook 'cart:items.end' %}
+            </div>
+
+            {% hook 'cart:summary.start' %}
+            {% if cart.items|length %}
+                <aside class="w-full lg:w-96 shrink-0 lg:sticky lg:top-28 space-y-4">
+
+                    {# شريط الشحن المجاني #}
+                    <div id="free-shipping" class="card {{ cart.free_shipping_bar ? '' : 'hidden' }}">
+                        {% set is_free = cart.free_shipping_bar.has_free_shipping %}
+                        <div class="flex items-center gap-3">
+                            <span class="icon-bubble"><i class="sicon-shipping-fast rtl-flip"></i></span>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-sm mb-1">{{ trans('pages.cart.free_shipping') }}</h4>
+                                <p class="text-sm text-muted">
+                                    <span id="free-shipping-msg">{{ (is_free ? trans('pages.cart.has_free_shipping') : trans('pages.cart.free_shipping_alert', {'amount': cart.free_shipping_bar.remaining|money}))|raw }}</span>
+                                    <span id="free-shipping-applied" class="{{ is_free ? '' : 'hidden' }}">🎉</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div id="free-shipping-bar" class="progress mt-4 {{ is_free ? 'hidden' : '' }}">
+                            <div class="progress__bar" style="width: {{ cart.free_shipping_bar.percent }}%"></div>
+                        </div>
+                    </div>
+
+                    {% if loyalty %}
+                        <salla-loyalty-points-banner></salla-loyalty-points-banner>
+                    {% endif %}
+
+                    {% if store.settings.cart.apply_coupon_enabled %}
+                        <div class="card">
+                            {% hook 'cart:coupon.start' %}
+                            <salla-cart-coupons></salla-cart-coupons>
+                            {% hook 'cart:coupon.end' %}
+                        </div>
+                    {% endif %}
+
+                    {% hook 'cart:summary-card.start' %}
+                    <salla-cart-summary-card></salla-cart-summary-card>
+                    {% hook 'cart:summary-card.end' %}
+
+                    <salla-tiered-offer></salla-tiered-offer>
+                    {% hook 'cart:summary.end' %}
+
+                    <a href="{{ link('/') }}" class="link-more justify-center w-full">
+                        {{ trans('pages.cart.continue_shopping') }}
+                    </a>
+                </aside>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script defer src="{{ 'checkout.js' | asset }}"></script>
+{% endblock %}

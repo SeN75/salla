@@ -1,0 +1,34 @@
+{#
+| Variable                  | Type                  | Description                            |
+|---------------------------|-----------------------|----------------------------------------|
+| component.title           | string                |                                        |
+| component.subtitle        | ?string               |                                        |
+| component.products        | Product[] *Collection | فارغة = عرض أحدث المنتجات              |
+| component.display_all_url | ?string               |                                        |
+#}
+{% set display_all = component.display_all_url %}
+<section component-id="{{ componentId }}" class="s-block container">
+    <div class="section-head">
+        <div>
+            <h2 class="section-title">{{ component.title ?: trans('blocks.home.latest_products') }}</h2>
+            {% if component.subtitle %}<p class="section-subtitle">{{ component.subtitle }}</p>{% endif %}
+        </div>
+        {% if display_all and display_all != '#' %}
+            <a href="{{ display_all }}" class="link-more">
+                {{ trans('blocks.home.display_all') }}
+                <i class="sicon-keyboard_arrow_left rtl-flip"></i>
+            </a>
+        {% endif %}
+    </div>
+
+    <salla-products-slider
+        slider-id="featured-{{ position }}"
+        block-title=" "
+        {% if component.products|length %}
+            source="selected"
+            source-value="[{{ component.products|map(p => p.id)|join(',') }}]"
+        {% else %}
+            source="latest"
+        {% endif %}
+    ></salla-products-slider>
+</section>

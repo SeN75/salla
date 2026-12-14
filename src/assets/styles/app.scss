@@ -1,0 +1,22 @@
+/*
+ * ثيم واحة — الأنماط الرئيسية
+ * ----------------------------------------------------------------
+ * القاعدة: لا نستخدم left/right أبداً. نستخدم الخصائص المنطقية
+ * (margin-inline-start, inset-inline-end, text-align: start ...)
+ * وكلاسات Tailwind المقابلة (ms-, me-, ps-, pe-, start-, end-, text-start)
+ * حتى ينعكس التصميم تلقائياً بين العربية (rtl) والإنجليزية (ltr).
+ */
+@use 'partials/base';
+@use 'partials/buttons';
+@use 'partials/header';
+@use 'partials/footer';
+@use 'partials/home';
+@use 'partials/product';
+@use 'partials/cart';
+@use 'partials/pages';
+@use 'partials/twilight';
+
+/* أي قواعد داخل @layer في الملفات أعلاه يضعها Tailwind في مكانها الصحيح */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

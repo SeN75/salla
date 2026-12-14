@@ -1,0 +1,143 @@
+{#
+| order.reference_id          | int      |                                          |
+| order.created_at            | date     |                                          |
+| order.status                | object   | name, icon, color                        |
+| order.items[]               | array    | name, image, quantity, total, product    |
+| order.options[]             | array    | خيارات الطلب                             |
+| order.shipping              | ?object  | name, number, logo                       |
+| order.can_reorder           | bool     |                                          |
+| order.can_cancel            | bool     |                                          |
+| order.is_pending_payment    | bool     |                                          |
+| order.payment_url           | string   |                                          |
+| order.print_url             | string   |                                          |
+#}
+{% extends "layouts.customer" %}
+{% block inner_title %}
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div>
+            <h1 class="page-title">{{ page.title }} #{{ order.reference_id }}</h1>
+            <p class="text-sm text-muted mt-1">{{ trans('pages.orders.date') }}: {{ order.created_at|date }}</p>
+        </div>
+        <span class="badge" style="background-color: {{ order.status.color }}1a; color: {{ order.status.color }}">
+            <i class="{{ order.status.icon }}"></i> {{ order.status.name }}
+        </span>
+    </div>
+{% endblock %}
+
+{% block inner_content %}
+    <div class="space-y-4">
+        {% if order.shipping %}
+            <div class="card flex items-center gap-4">
+                {% if order.shipping.logo %}
+                    <img src="{{ order.shipping.logo }}" alt="{{ order.shipping.name }}" class="w-12 h-12 object-contain">
+                {% endif %}
+                <div class="flex-1">
+                    <b class="block">{{ order.shipping.name }}</b>
+                    {% if order.shipping.number %}
+                        <span class="text-sm text-muted">{{ trans('pages.orders.shipment_no') }}: {{ order.shipping.number|raw }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="card">
+            <h2 class="font-bold mb-4">{{ trans('pages.order.items') }}</h2>
+            <div class="divide-y divide-line">
+                {% for item in order.items %}
+                    <div class="py-4 first:pt-0 last:pb-0">
+                        <div class="flex gap-4">
+                            <img src="{{ item.image }}" alt="{{ item.name }}" class="w-20 h-20 rounded object-cover bg-sand shrink-0" loading="lazy">
+                            <div class="flex-1 min-w-0">
+                                <h3 class="font-bold leading-7">
+                                    {% if item.product %}<a href="{{ item.product.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}
+                                </h3>
+                                <p class="text-sm text-muted">{{ trans('pages.products.quantity') }}: {{ item.quantity }}</p>
+                            </div>
+                            <b class="text-primary whitespace-nowrap">{{ item.total|money }}</b>
+                        </div>
+                        <salla-order-details order-details="{{ item|json_encode }}"></salla-order-details>
+                        {% if item.note %}
+                            <p class="mt-3 text-sm text-muted">{{ trans('common.elements.note') }}: {{ item.note }}</p>
+                        {% endif %}
+                        {% if item.product %}
+                            <salla-review-order-item product-id="{{ item.product.id }}"></salla-review-order-item>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if order.options|length %}
+            <div class="card">
+                <h2 class="font-bold mb-4">{{ trans('pages.cart.cart_options') }}</h2>
+                <table class="w-full text-sm">
+                    <thead class="text-muted">
+                        <tr class="border-b border-line">
+                            <th class="py-2 text-start font-normal">{{ trans('pages.order.option_name') }}</th>
+                            <th class="py-2 text-start font-normal">{{ trans('pages.order.option_content') }}</th>
+                            <th class="py-2 text-end font-normal">{{ trans('pages.products.price') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.options %}
+                            {% for option in item.options %}
+                                <tr class="border-b border-line last:border-0">
+                                    <td class="py-2">{{ option.name }}</td>
+                                    <td class="py-2">{{ option.value }}</td>
+                                    <td class="py-2 text-end font-bold">{{ option.price|money }}</td>
+                                </tr>
+                            {% endfor %}
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        <salla-order-totals-card order="{{ order }}"></salla-order-totals-card>
+
+        <div class="flex flex-wrap gap-3">
+            {% if order.is_pending_payment and order.pending_payment_ends_in > 0 %}
+                <salla-button href="{{ order.payment_url }}"><i class="sicon-wallet me-2"></i>{{ trans('pages.orders.finish_payment') }}</salla-button>
+            {% endif %}
+            {% if order.can_reorder and user.type == 'user' %}
+                <salla-button fill="outline" onclick="document.querySelector('#reorder-modal').open()">
+                    <i class="sicon-rotate me-2"></i>{{ trans('pages.orders.reorder') }}
+                </salla-button>
+            {% endif %}
+            {% if order.print_url %}
+                <salla-button fill="outline" color="light" href="{{ order.print_url }}" target="_blank">{{ trans('pages.orders.print') }}</salla-button>
+            {% endif %}
+            {% if order.can_cancel %}
+                <salla-button fill="none" color="danger" onclick="document.querySelector('#modal-order-cancel').open()">
+                    <i class="sicon-cancel me-2"></i>{{ trans('pages.orders.cancel') }}
+                </salla-button>
+            {% endif %}
+        </div>
+    </div>
+
+    {# نافذة تأكيد إعادة الطلب #}
+    {% if order.can_reorder and user.type == 'user' %}
+        <salla-modal id="reorder-modal" width="sm" icon="sicon-rotate" icon-style="success"
+                     modal-title="{{ trans('pages.orders.reorder') }}" sub-title="{{ trans('pages.orders.reorder_confirmation')|raw }}">
+            <div slot="footer" class="grid grid-cols-2 gap-3">
+                <salla-button id="btn-reorder" width="wide">{{ trans('common.elements.ok') }}</salla-button>
+                <salla-button width="wide" fill="outline" color="light" onclick="document.querySelector('#reorder-modal').close()">{{ trans('common.elements.cancel') }}</salla-button>
+            </div>
+        </salla-modal>
+    {% endif %}
+
+    {# نافذة تأكيد إلغاء الطلب #}
+    {% if order.can_cancel %}
+        <salla-modal id="modal-order-cancel" width="sm" icon="sicon-cancel" icon-style="error"
+                     modal-title="{{ trans('common.elements.warning') }}" sub-title="{{ trans('pages.orders.cancel_confirmation') }}">
+            <div slot="footer" class="grid grid-cols-2 gap-3">
+                <salla-button id="confirm-cancel" width="wide" color="danger">{{ trans('common.elements.ok') }}</salla-button>
+                <salla-button width="wide" fill="outline" color="light" onclick="document.querySelector('#modal-order-cancel').close()">{{ trans('common.elements.cancel') }}</salla-button>
+            </div>
+        </salla-modal>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'order.js' | asset }}"></script>
+{% endblock %}

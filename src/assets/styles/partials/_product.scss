@@ -1,0 +1,20 @@
+@layer components {
+    .product-gallery {
+        @apply bg-white rounded-card overflow-hidden shadow-soft;
+    }
+
+    .product-price {
+        &__current { @apply text-2xl font-bold; }
+        &__old { @apply text-muted line-through ms-2; }
+    }
+
+    .product-form salla-quantity-input { @apply shrink-0; }
+
+    .filters-panel { @apply bg-white rounded-card shadow-soft p-4; }
+
+    /* بطاقة المنتج الافتراضية من Twilight */
+    .s-product-card-entry {
+        @apply rounded-card overflow-hidden bg-white shadow-soft transition-shadow duration-300;
+        &:hover { @apply shadow-lift; }
+    }
+}

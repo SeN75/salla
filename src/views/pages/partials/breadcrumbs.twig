@@ -1,0 +1,8 @@
+{# مسار التنقل — يمكن للتاجر إخفاؤه من إعدادات الثيم #}
+{% if theme.settings.get('show_breadcrumbs', true) %}
+    <nav class="breadcrumbs py-4" aria-label="breadcrumb">
+        <salla-breadcrumb></salla-breadcrumb>
+    </nav>
+{% else %}
+    <div class="h-6"></div>
+{% endif %}

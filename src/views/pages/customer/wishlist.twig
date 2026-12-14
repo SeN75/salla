@@ -1,0 +1,6 @@
+{% extends "layouts.customer" %}
+{% block inner_content %}
+    {% hook 'customer:wishlist.items.start' %}
+    <salla-products-list source="wishlist"></salla-products-list>
+    {% hook 'customer:wishlist.items.end' %}
+{% endblock %}

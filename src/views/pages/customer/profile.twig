@@ -1,0 +1,67 @@
+{#
+| user            | object  | first_name, last_name, email, mobile, birthday, gender |
+| custom_fields[] | array   | حقول إضافية يحددها التاجر                              |
+#}
+{% extends "layouts.customer" %}
+{% block inner_content %}
+    {% hook 'customer:profile.form.start' %}
+    <form class="card form--user-profile" onsubmit="return salla.form.onSubmit('profile.update', event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {% hook 'customer:profile.form.fields.start' %}
+
+            <div>
+                <label for="first-name" class="field-label">{{ trans('pages.profile.first_name') }}</label>
+                <input type="text" id="first-name" name="first_name" value="{{ user.first_name }}" class="form-input field" autocomplete="given-name" required>
+            </div>
+            <div>
+                <label for="last-name" class="field-label">{{ trans('pages.profile.last_name') }}</label>
+                <input type="text" id="last-name" name="last_name" value="{{ user.last_name }}" class="form-input field" autocomplete="family-name" required>
+            </div>
+            <div>
+                <label for="birthday" class="field-label">{{ trans('pages.profile.birthday') }}</label>
+                <salla-datetime-picker dateFormat="Y-m-d" name="birthday" value="{{ user.birthday }}"
+                                       placeholder="{{ trans('pages.profile.birthday_placeholder') }}" required></salla-datetime-picker>
+            </div>
+            <div>
+                <label for="gender" class="field-label">{{ trans('pages.profile.gender') }}</label>
+                <select id="gender" name="gender" class="form-select field" required>
+                    <option value="">{{ trans('pages.profile.gender_placeholder') }}</option>
+                    <option value="male" {{ user.gender == 'male' ? 'selected' : '' }}>{{ trans('pages.profile.male') }}</option>
+                    <option value="female" {{ user.gender == 'female' ? 'selected' : '' }}>{{ trans('pages.profile.female') }}</option>
+                </select>
+            </div>
+            <div>
+                <label for="email" class="field-label">{{ trans('common.elements.email') }}</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" class="form-input field" dir="ltr" required>
+            </div>
+            <div>
+                <label class="field-label">{{ trans('common.elements.mobile') }}</label>
+                <salla-tel-input phone="{{ user.mobile }}"></salla-tel-input>
+            </div>
+
+            {% for field in custom_fields %}
+                <div>
+                    <label for="{{ field.id }}" class="field-label">{{ field.label }}</label>
+                    {% if field.type == 'photo' %}
+                        <salla-file-upload instant-upload value="{{ field.value }}" name="custom_fields[{{ field.id }}]"
+                                           url="{{ store.url|trim('/' ~ user.language_code) }}/upload-image" payload-name="image" height="120px"></salla-file-upload>
+                        <input type="hidden" name="custom_fields[{{ field.id }}]" value="{{ field.value }}">
+                    {% else %}
+                        <input type="{{ field.type }}" id="{{ field.id }}" name="custom_fields[{{ field.id }}]" value="{{ field.value }}"
+                               class="form-input field" {{ field.required ? 'required' : '' }}>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% hook 'customer:profile.form.fields.end' %}
+        </div>
+
+        {% hook 'customer:profile.form.submit.start' %}
+        <salla-button type="submit" loader-position="end" class="w-full mt-6">{{ trans('common.elements.save') }}</salla-button>
+        {% hook 'customer:profile.form.submit.end' %}
+    </form>
+    {% hook 'customer:profile.form.end' %}
+
+    <salla-verify></salla-verify>
+    <salla-user-settings {{ user.is_notifiable ? 'is-notifiable' : '' }} class="block mt-8"></salla-user-settings>
+{% endblock %}

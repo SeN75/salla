@@ -1,0 +1,77 @@
+{#
+| Variable         | Type    | Description                   |
+|------------------|---------|-------------------------------|
+| cart.items_count | int     |                               |
+| cart.total       | string  | الإجمالي منسقاً                |
+#}
+<header class="store-header{{ theme.settings.get('header_is_sticky', true) ? ' is-sticky' : '' }}" id="store-header">
+
+    {# شريط الإعلانات #}
+    {% if theme.settings.get('announcement_enabled', true) and theme.settings.get('announcement_text') %}
+        <div class="announcement-bar">
+            <div class="container">{{ theme.settings.get('announcement_text') }}</div>
+        </div>
+    {% endif %}
+
+    {# الشريط العلوي: اللغة والعملة + التواصل #}
+    <div class="top-bar">
+        <div class="container flex items-center justify-between gap-4">
+            <salla-contacts is-header></salla-contacts>
+            <div class="flex items-center gap-2">
+                {% if store.scope %}
+                    <button type="button" class="top-bar__btn" onclick="salla.event.dispatch('scopes::open', {'mode': 'default'})">
+                        <i class="sicon-location"></i>
+                        <span>{{ store.scope.name }}</span>
+                    </button>
+                {% endif %}
+                {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+                    <salla-localization-modal show-trigger></salla-localization-modal>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {# الشريط الرئيسي: الشعار + القائمة + الأدوات #}
+    <div class="main-nav">
+        <div class="container flex items-center gap-4 h-[72px]">
+            <button type="button" class="nav-icon-btn lg:hidden" data-toggle-menu aria-controls="mobile-menu" aria-expanded="false" aria-label="{{ trans('blocks.header.open_menu') }}">
+                <i class="sicon-menu"></i>
+            </button>
+
+            <a class="brand" href="{{ store.url }}">
+                <img src="{{ store.logo|cdn(180) }}" alt="{{ store.name }}" width="140" height="48" loading="eager" fetchpriority="high">
+                {% if is_page('index') %}
+                    <h1 class="sr-only">{{ store.name }}</h1>
+                {% endif %}
+            </a>
+
+            <nav class="primary-menu hidden lg:flex flex-1" aria-label="main menu">
+                <salla-menu source="header"></salla-menu>
+            </nav>
+
+            <div class="flex items-center gap-1 ms-auto">
+                <button type="button" class="nav-icon-btn" onclick="salla.event.dispatch('search::open')" aria-label="search">
+                    <i class="sicon-search"></i>
+                </button>
+                <salla-user-menu avatar-only show-header show-trigger></salla-user-menu>
+                <salla-cart-summary>
+                    <i slot="icon" class="sicon-shopping-bag"></i>
+                </salla-cart-summary>
+            </div>
+        </div>
+    </div>
+
+    {# قائمة الجوال: درج ينزلق من جهة البداية (اليمين في العربية) #}
+    <div id="mobile-menu" class="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" data-toggle-menu></div>
+        <div class="mobile-drawer__panel" role="dialog" aria-modal="true">
+            <div class="flex items-center justify-between p-4 border-b border-line">
+                <img src="{{ store.logo|cdn(120) }}" alt="{{ store.name }}" class="h-9 w-auto">
+                <button type="button" class="nav-icon-btn" data-toggle-menu aria-label="close"><i class="sicon-cancel"></i></button>
+            </div>
+            <div class="p-4 overflow-y-auto">
+                <salla-menu source="header"></salla-menu>
+            </div>
+        </div>
+    </div>
+</header>

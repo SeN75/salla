@@ -1,0 +1,20 @@
+{#
+| Variable                  | Type     | Description |
+|---------------------------|----------|-------------|
+| component.banners[].image | string   |             |
+| component.banners[].title | ?string  |             |
+| component.banners[].url   | ?string  |             |
+#}
+{% set count = component.banners|length %}
+<section component-id="{{ componentId }}" class="s-block container">
+    <div class="grid gap-4 {{ count == 1 ? 'grid-cols-1' : (count == 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2') }}">
+        {% for banner in component.banners %}
+            <a href="{{ banner.url ?: '#' }}" class="promo-banner {{ count == 1 ? 'promo-banner--wide' : '' }}">
+                <img src="{{ banner.image }}" alt="{{ banner.title }}" loading="lazy">
+                {% if banner.title %}
+                    <span class="promo-banner__title">{{ banner.title }}</span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</section>

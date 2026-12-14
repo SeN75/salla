@@ -1,0 +1,33 @@
+{#
+| brand.name        | string  |                   |
+| brand.logo        | string  |                   |
+| brand.banner      | ?string |                   |
+| brand.description | string  |                   |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    {% if brand.banner %}
+        <img src="{{ brand.banner }}" alt="{{ brand.name }}" class="w-full max-h-[300px] object-cover" loading="eager">
+    {% endif %}
+    <div class="container pb-16">
+        {% include 'pages.partials.breadcrumbs' %}
+        <header class="flex flex-col md:flex-row items-center md:items-start gap-5 text-center md:text-start mb-10">
+            <img src="{{ brand.logo }}" alt="{{ brand.name }}" class="w-40 h-24 object-contain bg-white rounded-card shadow-soft p-4 shrink-0" loading="lazy">
+            <div>
+                <h1 class="page-title mb-2">{{ brand.name }}</h1>
+                <div class="text-muted leading-7">{{ brand.description|raw }}</div>
+            </div>
+        </header>
+
+        {% hook 'brands:single.items.start' %}
+        {% if products|length %}
+            <salla-products-list source="{{ page.slug }}" source-value="{{ page.id }}"></salla-products-list>
+        {% else %}
+            <div class="empty-state">
+                <i class="sicon-packed-box"></i>
+                <p>{{ trans('pages.brands.non_products') }} {{ brand.name }}</p>
+            </div>
+        {% endif %}
+        {% hook 'brands:single.items.end' %}
+    </div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{#
+  التخطيط الرئيسي لكل صفحات الثيم.
+  - الاتجاه يُحدَّد من لغة الزائر: theme.is_rtl (العربية = rtl)
+  - الألوان والخط تأتي من إعدادات التاجر (features: color, fonts) عبر متغيرات CSS
+  - كل صفحة تمدّ هذا الملف: {% extends "layouts.master" %} ثم {% block content %}
+#}
+{% set corners = theme.settings.get('corners', 'medium') %}
+<!DOCTYPE html>
+<html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ theme.settings.set('placeholder', 'images/placeholder.svg') }}
+
+    {% block head_scripts %}{% endblock %}
+
+    <script data-cfasync="false">
+        window.waha = {
+            stickyHeader: {{ theme.settings.get('header_is_sticky', true) ? 'true' : 'false' }}
+        };
+    </script>
+
+    {% hook 'head:start' %}
+    {% hook head %}
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ 'app.css' | asset }}">
+    {% if theme.font %}
+        <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
+    {% endif %}
+    <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
+
+    <style>
+        :root {
+            --font-main: '{{ theme.font.name ?? 'DINNextLTArabic-Regular' }}';
+            --color-primary: {{ theme.color.primary }};
+            --color-primary-dark: {{ theme.color.darker(0.15) }};
+            --color-primary-light: {{ theme.color.lighter(0.9) }};
+            --color-primary-reverse: {{ theme.color.reverse_text }};
+            --radius: {{ corners == 'sharp' ? '2px' : (corners == 'round' ? '1rem' : '.5rem') }};
+        }
+    </style>
+    {% hook 'head:end' %}
+</head>
+<body id="app" class="theme-waha {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ theme.settings.get('footer_is_dark', true) ? 'footer-is-dark' : 'footer-is-light' }} {% hook 'body:classes' %}">
+<a href="#main-content" class="skip-link">{{ trans('blocks.header.skip_to_content') }}</a>
+<noscript>لعرض المتجر بشكل كامل يرجى تفعيل JavaScript في المتصفح.</noscript>
+
+<div class="app-inner flex flex-col min-h-screen">
+    {% hook 'body:start' %}
+    {% component 'header.header' %}
+
+    <main id="main-content" role="main" class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% component 'footer.footer' %}
+</div>
+
+{% hook 'body:end' %}
+
+<script defer src="{{ 'app.js' | asset }}"></script>
+
+{# مكونات Twilight العامة (نوافذ منبثقة) #}
+<salla-offer-modal></salla-offer-modal>
+<salla-search></salla-search>
+<salla-login-modal></salla-login-modal>
+{% if store.scope %}
+    <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
+{% endif %}
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

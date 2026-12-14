@@ -1,0 +1,59 @@
+{#
+  صفحة شكراً — تظهر بعد إتمام الطلب. تعتمد على مكونات Twilight الخاصة بصفحة الشكر.
+| order                 | Order   | id, reference_id, items, total, sub_total, payment_method ... |
+| thank_you_title       | string  |                                                               |
+| thank_you_components  | ?object | إعدادات التاجر لعناصر الصفحة                                  |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    {% hook 'thank-you:start' %}
+    <div class="container py-8 lg:py-12">
+        <salla-thank-you-page class="thank-you-content">
+            <div slot="main">
+                <salla-thank-you-header heading="{{ thank_you_title }}"
+                    subtitle="{{ thank_you_components.subtitle ?? thank_you_subtitle ?? trans('pages.thank_you.order_received') }}"
+                    store-logo="{{ store.logo ? store.logo|cdn(48, 48) : '' }}" store-name="{{ store.name }}"
+                    reference-id="{{ order.reference_id }}" created-at="{{ order.created_at|date('c') }}">
+                    {% if order.instructions %}
+                        <article class="content-entry text-center">{{ order.instructions|raw }}</article>
+                    {% endif %}
+                    {% for message in messages %}
+                        <span class="font-bold">{{ message }}</span>
+                    {% endfor %}
+                </salla-thank-you-header>
+
+                {% hook 'thank-you:items.start' %}
+                {% set thank_you_items = order.items|map(item => {id: item.id, name: item.name, image: item.image, quantity: item.quantity, price: item.price, url: item.product ? item.product.url : null}) %}
+                {% if order.is_pickable %}
+                    <salla-order-branch items="{{ thank_you_items|json_encode }}" currency="{{ order.payment_currency }}" sticky-cta></salla-order-branch>
+                {% else %}
+                    <salla-order-shipments items="{{ thank_you_items|json_encode }}" currency="{{ order.payment_currency }}"
+                                           initial-shipments="{{ order.thank_you_shipments|json_encode }}" sticky-cta></salla-order-shipments>
+                {% endif %}
+                {% hook 'thank-you:items.end' %}
+
+                <salla-order-payment
+                    payment-method="{{ order.payment_method }}" currency="{{ order.payment_currency }}"
+                    payment-logo="{{ ('images/payment/' ~ order.payment_method ~ '_mini.png')|cdn(58, 58) }}"
+                    sub-total="{{ order.sub_total }}" total="{{ order.total }}"
+                    {% if order.tax %}tax-amount="{{ order.tax.amount }}"{% endif %}
+                    {% if order.shipping_cost %}shipping-cost="{{ order.shipping_cost }}"{% endif %}
+                    {% if order.cod_cost %}cod-cost="{{ order.cod_cost }}"{% endif %}
+                    {% if order.discounts is not empty %}discounts="{{ order.discounts|json_encode }}"{% endif %}
+                    invoice-url="{{ order.print_url }}"></salla-order-payment>
+            </div>
+
+            {% hook 'thank-you:payment.end' %}
+
+            {% if thank_you_components.show_coupons ?? true %}
+                <salla-next-order-coupon></salla-next-order-coupon>
+            {% endif %}
+
+            {% if thank_you_components.show_contacts ?? true %}
+                <salla-contacts introduction="{{ trans('pages.thank_you.contact_us') }}" hide-title horizontal icons-only></salla-contacts>
+            {% endif %}
+
+            {% hook 'thank-you:end' %}
+        </salla-thank-you-page>
+    </div>
+{% endblock %}

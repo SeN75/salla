@@ -1,0 +1,796 @@
+{
+  "name": {
+    "ar": "واحة",
+    "en": "Waha"
+  },
+  "repository": "https://github.com/SeN75/salla",
+  "author_email": "",
+  "support_url": "",
+  "description": {
+    "ar": "ثيم عربي أنيق لمتاجر سلة، مصمم من اليمين لليسار ومبني على نظام Twilight",
+    "en": "An elegant RTL-first Salla theme built on Twilight"
+  },
+  "features": [
+    "fonts",
+    "color",
+    "breadcrumb",
+    "filters"
+  ],
+  "settings": [
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-header-title",
+      "value": "<h6>الهيدر</h6>",
+      "variant": "h6"
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تثبيت الهيدر أعلى الصفحة عند التمرير",
+      "description": null,
+      "id": "header_is_sticky",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار شريط الإعلانات أعلى المتجر",
+      "description": null,
+      "id": "announcement_enabled",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "string",
+      "icon": "sicon-format-text-alt",
+      "label": "نص شريط الإعلانات",
+      "id": "announcement_text",
+      "value": "شحن مجاني للطلبات فوق ٢٠٠ ريال 🚚",
+      "required": false,
+      "format": "text",
+      "multilanguage": true,
+      "placeholder": "مثال: شحن مجاني للطلبات فوق ٢٠٠ ريال",
+      "minLength": 0,
+      "maxLength": 150,
+      "conditions": [
+        {
+          "id": "announcement_enabled",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line1",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-general-title",
+      "value": "<h6>عام</h6>",
+      "variant": "h6"
+    },
+    {
+      "type": "items",
+      "id": "corners",
+      "format": "dropdown-list",
+      "label": "شكل الحواف للبطاقات والأزرار",
+      "icon": "sicon-list",
+      "source": "Manual",
+      "required": true,
+      "options": [
+        {
+          "label": "حواف حادة",
+          "value": "sharp",
+          "key": "86b52cda-d1a8-4ec7-9848-012a19e254a4"
+        },
+        {
+          "label": "حواف متوسطة",
+          "value": "medium",
+          "key": "1bf90033-56eb-4799-9cac-3899686c0f2a"
+        },
+        {
+          "label": "حواف دائرية",
+          "value": "round",
+          "key": "642fdea4-6e5d-4eb5-b79a-60629ca0aa96"
+        }
+      ],
+      "selected": [
+        {
+          "label": "حواف متوسطة",
+          "value": "medium",
+          "key": "1bf90033-56eb-4799-9cac-3899686c0f2a"
+        }
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار مسار التنقل (Breadcrumbs) في الصفحات",
+      "description": null,
+      "id": "show_breadcrumbs",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "فوتر بخلفية داكنة",
+      "description": null,
+      "id": "footer_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    }
+  ],
+  "components": [
+    {
+      "key": "c1d367be-6aea-4f9f-8a95-d4e22aab9afb",
+      "title": {
+        "ar": "بنر رئيسي متحرك",
+        "en": "Hero slider"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.hero-slider",
+      "fields": [
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 8,
+          "label": "الشرائح",
+          "item_label": "شريحة",
+          "value": [
+            {
+              "slides.title": "تشكيلة الشتاء وصلت",
+              "slides.description": "اكتشف أحدث المنتجات بأسعار تناسبك",
+              "slides.button": "تسوّق الآن",
+              "slides.image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة الشريحة",
+              "id": "slides.image",
+              "value": null,
+              "required": true,
+              "format": "image",
+              "description": "* المقاس المناسب 1600×700 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "العنوان الرئيسي",
+              "id": "slides.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "وصف مختصر",
+              "id": "slides.description",
+              "value": null,
+              "required": false,
+              "format": "textarea",
+              "multilanguage": true,
+              "minLength": 0,
+              "maxLength": 300
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "نص الزر",
+              "id": "slides.button",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 30
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "رابط الزر",
+              "id": "slides.url",
+              "value": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2aa759ae-7a53-48c0-9935-ad684ef3c579",
+      "title": {
+        "ar": "روابط التصنيفات",
+        "en": "Category links"
+      },
+      "icon": "sicon-layout-grid-rearrange",
+      "path": "home.category-links",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان القسم",
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": null,
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "id": "links",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 2,
+          "maxLength": 12,
+          "label": "الروابط",
+          "item_label": "رابط",
+          "value": [
+            {
+              "links.icon": "sicon-fabric-swatch",
+              "links.title": "أزياء"
+            },
+            {
+              "links.icon": "sicon-tag",
+              "links.title": "عروض"
+            },
+            {
+              "links.icon": "sicon-cake",
+              "links.title": "حلويات"
+            },
+            {
+              "links.icon": "sicon-game-controller-alt",
+              "links.title": "ألعاب"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-star2",
+              "label": "الأيقونة",
+              "id": "links.icon",
+              "value": "sicon-store2",
+              "required": false,
+              "format": "icon"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان الرابط",
+              "id": "links.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "links.url",
+              "value": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "51ed0cd9-bf34-4732-8a25-241ba9ede1b4",
+      "title": {
+        "ar": "منتجات مختارة",
+        "en": "Featured products"
+      },
+      "icon": "sicon-packed-box",
+      "path": "home.featured-products",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان القسم",
+          "id": "title",
+          "value": null,
+          "required": true,
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": null,
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "وصف تحت العنوان",
+          "id": "subtitle",
+          "value": null,
+          "required": false,
+          "format": "textarea",
+          "multilanguage": true,
+          "minLength": 0,
+          "maxLength": 300
+        },
+        {
+          "type": "items",
+          "icon": "sicon-keyboard_arrow_down",
+          "label": "المنتجات",
+          "id": "products",
+          "format": "dropdown-list",
+          "selected": [],
+          "options": [],
+          "required": false,
+          "multichoice": true,
+          "source": "products",
+          "searchable": true,
+          "maxLength": 12,
+          "minLength": 0,
+          "value": [],
+          "description": "اتركها فارغة لعرض أحدث المنتجات"
+        },
+        {
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "رابط عرض الكل",
+          "id": "display_all_url",
+          "value": null,
+          "required": false,
+          "format": "variable-list",
+          "searchable": true,
+          "source": "custom",
+          "sources": [
+            {
+              "label": "منتج",
+              "key": "products",
+              "value": "products"
+            },
+            {
+              "label": "تصنيف",
+              "key": "categories",
+              "value": "categories"
+            },
+            {
+              "label": "ماركة تجارية",
+              "key": "brands",
+              "value": "brands"
+            },
+            {
+              "label": "صفحة تعريفية",
+              "key": "pages",
+              "value": "pages"
+            },
+            {
+              "label": "مقالة",
+              "key": "blog_articles",
+              "value": "blog_articles"
+            },
+            {
+              "label": "التخفيضات",
+              "key": "offers_link",
+              "value": "offers_link"
+            },
+            {
+              "label": "الماركات التجارية",
+              "key": "brands_link",
+              "value": "brands_link"
+            },
+            {
+              "label": "المدونة",
+              "key": "blog_link",
+              "value": "blog_link"
+            },
+            {
+              "label": "رابط خارجي",
+              "key": "custom",
+              "value": "custom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "8af7cecd-46b5-4fc5-8f89-9bb1d4a82aba",
+      "title": {
+        "ar": "بنرات ترويجية",
+        "en": "Promo banners"
+      },
+      "icon": "sicon-image",
+      "path": "home.banners",
+      "fields": [
+        {
+          "id": "banners",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "label": "البنرات",
+          "item_label": "بنر",
+          "value": [],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة البنر",
+              "id": "banners.image",
+              "value": null,
+              "required": true,
+              "format": "image",
+              "description": "* المقاس المناسب 800×450 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان على البنر",
+              "id": "banners.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 60
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "banners.url",
+              "value": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "38b29a1b-239b-4b26-9411-36448c1c3cc7",
+      "title": {
+        "ar": "مميزات المتجر",
+        "en": "Store features"
+      },
+      "icon": "sicon-award-ribbon",
+      "path": "home.features",
+      "fields": [
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 6,
+          "label": "المميزات",
+          "item_label": "ميزة",
+          "value": [
+            {
+              "items.icon": "sicon-shipping-fast",
+              "items.title": "شحن سريع",
+              "items.description": "توصيل لجميع مدن المملكة"
+            },
+            {
+              "items.icon": "sicon-check-circle",
+              "items.title": "دفع آمن",
+              "items.description": "وسائل دفع موثوقة ومتعددة"
+            },
+            {
+              "items.icon": "sicon-rotate",
+              "items.title": "استرجاع سهل",
+              "items.description": "خلال ١٤ يوماً من الاستلام"
+            },
+            {
+              "items.icon": "sicon-chat",
+              "items.title": "دعم متواصل",
+              "items.description": "نخدمك طوال أيام الأسبوع"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-star2",
+              "label": "الأيقونة",
+              "id": "items.icon",
+              "value": "sicon-star2",
+              "required": false,
+              "format": "icon"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "العنوان",
+              "id": "items.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "الوصف",
+              "id": "items.description",
+              "value": null,
+              "required": false,
+              "format": "textarea",
+              "multilanguage": true,
+              "minLength": 0,
+              "maxLength": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f7060af4-e532-4127-b86d-a6799ee94e1d",
+      "title": {
+        "ar": "آراء العملاء",
+        "en": "Testimonials"
+      },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.testimonials",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان القسم",
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": null,
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 9,
+          "label": "الآراء",
+          "item_label": "رأي",
+          "value": [
+            {
+              "items.name": "نورة",
+              "items.text": "تجربة شراء ممتازة والتغليف رائع، أنصح بالمتجر.",
+              "items.city": "الرياض"
+            },
+            {
+              "items.name": "عبدالله",
+              "items.text": "وصل الطلب بسرعة والجودة أفضل من المتوقع.",
+              "items.city": "جدة"
+            },
+            {
+              "items.name": "ريم",
+              "items.text": "خدمة العملاء متعاونة جداً، شكراً لكم.",
+              "items.city": "الدمام"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "اسم العميل",
+              "id": "items.name",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "المدينة",
+              "id": "items.city",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": null,
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص الرأي",
+              "id": "items.text",
+              "value": null,
+              "required": false,
+              "format": "textarea",
+              "multilanguage": true,
+              "minLength": 0,
+              "maxLength": 300
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

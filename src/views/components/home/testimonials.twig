@@ -1,0 +1,30 @@
+{#
+| Variable                | Type     | Description |
+|-------------------------|----------|-------------|
+| component.title         | ?string  |             |
+| component.items[].name  | string   |             |
+| component.items[].city  | ?string  |             |
+| component.items[].text  | string   |             |
+#}
+<section component-id="{{ componentId }}" class="s-block s-block--tinted">
+    <div class="container">
+        <div class="section-head justify-center text-center">
+            <h2 class="section-title">{{ component.title ?: trans('blocks.home.what_customers_say') }}</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 lg:gap-6">
+            {% for item in component.items %}
+                <figure class="testimonial">
+                    <i class="sicon-chat-bubbles testimonial__quote" aria-hidden="true"></i>
+                    <blockquote class="leading-8 mb-5">{{ item.text }}</blockquote>
+                    <figcaption class="flex items-center gap-3">
+                        <span class="testimonial__avatar">{{ item.name|slice(0, 1) }}</span>
+                        <span>
+                            <b class="block">{{ item.name }}</b>
+                            {% if item.city %}<small class="text-muted">{{ item.city }}</small>{% endif %}
+                        </span>
+                    </figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>

@@ -1,0 +1,17 @@
+@layer components {
+    .store-footer {
+        @apply mt-auto bg-white border-t border-line;
+        .footer-title { @apply font-bold mb-4; }
+        .footer-text { @apply text-muted text-sm; }
+        .footer-bottom { @apply border-t border-line; }
+        ul { @apply space-y-2 text-sm; }
+        a:hover { @apply text-primary; }
+    }
+
+    .footer-is-dark .store-footer {
+        @apply bg-ink text-white/90 border-0;
+        .footer-text { @apply text-white/60; }
+        .footer-bottom { @apply border-white/10 text-white/60; }
+        a:hover { @apply text-white; }
+    }
+}

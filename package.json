@@ -1,0 +1,43 @@
+{
+  "name": "theme-waha",
+  "version": "1.0.0",
+  "description": "ثيم واحة لمتاجر سلة - مبني على نظام Twilight بتصميم عربي من اليمين لليسار",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "development": "webpack --mode development",
+    "watch": "webpack --mode development --watch",
+    "production": "webpack --mode production",
+    "prod": "webpack --mode production"
+  },
+  "dependencies": {
+    "lite-youtube-embed": "^0.3.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/plugin-transform-runtime": "^7.25.9",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/runtime": "^7.26.0",
+    "@salla.sa/twilight": "^2.14.551",
+    "@salla.sa/twilight-components": "^2.14.551",
+    "@tailwindcss/forms": "^0.5.9",
+    "autoprefixer": "^10.4.20",
+    "babel-loader": "^9.2.1",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^7.1.2",
+    "css-minimizer-webpack-plugin": "^7.0.0",
+    "glob": "^10.5.0",
+    "mini-css-extract-plugin": "^2.9.2",
+    "postcss": "^8.4.49",
+    "postcss-import": "^16.1.0",
+    "postcss-loader": "^8.1.1",
+    "sass": "^1.83.0",
+    "sass-loader": "^16.0.4",
+    "tailwindcss": "^3.4.17",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,118 @@
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-sand text-ink font-sans antialiased;
+        font-feature-settings: "kern";
+        line-height: 1.7;
+    }
+
+    a { @apply transition-colors; }
+    a:hover { @apply text-primary; }
+
+    img { max-width: 100%; }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    /* الأرقام وأرقام الجوال والبريد تبقى من اليسار لليمين داخل النص العربي */
+    [dir="rtl"] input[type="email"],
+    [dir="rtl"] input[type="tel"],
+    [dir="rtl"] input[type="url"] {
+        direction: ltr;
+        text-align: end;
+    }
+}
+
+@layer components {
+    .skip-link {
+        @apply sr-only;
+        &:focus {
+            @apply not-sr-only fixed top-2 start-2 z-[100] bg-white px-4 py-2 rounded shadow-lift;
+        }
+    }
+
+    .card {
+        @apply bg-white rounded-card p-5 sm:p-6 shadow-soft relative;
+    }
+    .card--hover {
+        @apply transition-shadow duration-300 hover:shadow-lift;
+    }
+
+    .page-title {
+        @apply text-xl md:text-2xl font-bold leading-snug;
+    }
+
+    .page-hero {
+        @apply bg-white border-b border-line;
+        &--compact { @apply mb-6 lg:mb-8; }
+    }
+
+    .chip {
+        @apply inline-flex items-center px-4 py-1.5 rounded-full bg-white border border-line text-sm transition-colors;
+        &:hover, &.is-active { @apply border-primary text-primary bg-primary-l; }
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sand;
+        &--accent { @apply bg-primary-l text-primary; }
+    }
+
+    .icon-bubble {
+        @apply inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-l text-primary text-lg shrink-0;
+    }
+
+    .field-label { @apply block text-sm font-bold mb-2; }
+
+    .field {
+        @apply w-full rounded border-line bg-white text-sm py-2.5 shadow-none;
+        &:focus { @apply border-primary ring-1 ring-primary; }
+    }
+
+    .progress {
+        @apply h-2 bg-sand rounded-full overflow-hidden;
+        &__bar { @apply h-full bg-primary rounded-full transition-all duration-500; }
+    }
+
+    .empty-state {
+        @apply flex flex-col items-center justify-center text-center gap-4 py-16 px-4;
+        > i { @apply text-5xl text-muted w-24 h-24 rounded-full bg-white shadow-soft flex items-center justify-center; }
+        > p { @apply text-muted; }
+    }
+
+    /* محتوى HTML القادم من التاجر (وصف المنتج، الصفحات، المقالات) */
+    .content-entry {
+        @apply leading-8 text-ink/90;
+        h1, h2, h3, h4 { @apply font-bold mt-6 mb-3; }
+        h2 { @apply text-xl; }
+        h3 { @apply text-lg; }
+        p { @apply mb-4; }
+        ul, ol { @apply mb-4 ps-6; }
+        ul { list-style: disc; }
+        ol { list-style: decimal; }
+        a { @apply text-primary underline; }
+        img { @apply rounded my-4; }
+        blockquote { @apply border-s-4 border-primary ps-4 my-4 text-muted; }
+        table { @apply w-full mb-4 text-sm; }
+        td, th { @apply border border-line p-2 text-start; }
+    }
+
+    /* الأيقونات الاتجاهية (أسهم) تنقلب تلقائياً في العربية */
+    [dir="ltr"] .rtl-flip { transform: scaleX(-1); }
+
+    /* تنبيهات SDK */
+    .toast {
+        @apply fixed bottom-6 start-1/2 z-[100] px-5 py-3 rounded shadow-lift text-sm font-bold text-white opacity-0 transition-all duration-300;
+        transform: translate(50%, 1rem);
+        &--success { @apply bg-ink; }
+        &--error { @apply bg-danger; }
+        &.is-visible { @apply opacity-100; transform: translate(50%, 0); }
+    }
+    [dir="ltr"] .toast { transform: translate(-50%, 1rem); }
+    [dir="ltr"] .toast.is-visible { transform: translate(-50%, 0); }
+}

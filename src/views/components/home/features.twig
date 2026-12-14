@@ -1,0 +1,20 @@
+{#
+| Variable                      | Type     | Description |
+|-------------------------------|----------|-------------|
+| component.items[].icon        | string   |             |
+| component.items[].title       | string   |             |
+| component.items[].description | ?string  |             |
+#}
+<section component-id="{{ componentId }}" class="s-block container">
+    <div class="features-grid">
+        {% for item in component.items %}
+            <div class="feature-item">
+                <span class="feature-item__icon"><i class="{{ item.icon }}"></i></span>
+                <div>
+                    <h3 class="font-bold mb-1">{{ item.title }}</h3>
+                    {% if item.description %}<p class="text-sm text-muted leading-6">{{ item.description }}</p>{% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>

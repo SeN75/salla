@@ -1,0 +1,58 @@
+{#
+| Variable                   | Type        | Description                                   |
+|----------------------------|-------------|-----------------------------------------------|
+| page.title                 | string      |                                               |
+| page.slug                  | string      | product.index / product.index.offers ...      |
+| category                   | ?Category   |                                               |
+| filters                    | bool        | هل الفلاتر مفعّلة في هذه الصفحة               |
+| sort_options[]             | SortList[]  | id, name, is_selected                          |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="container">
+        {% include 'pages.partials.breadcrumbs' %}
+    </div>
+
+    <div class="s-blocks-wrapper">{% hook 'product.index.before_products_group_with_filter' %}</div>
+
+    <div class="container pb-16 flex flex-col md:flex-row items-start gap-6 lg:gap-8">
+        {% if filters %}
+            <aside id="filters-menu" class="filters-panel w-full md:w-72 shrink-0 md:sticky md:top-28">
+                <salla-filters></salla-filters>
+            </aside>
+        {% endif %}
+
+        <div class="flex-1 w-full min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <h1 class="page-title" id="page-main-title">{{ page.title|raw }}</h1>
+                {% if sort_options|length %}
+                    <div class="flex items-center gap-2">
+                        <label for="product-filter" class="hidden sm:block text-sm text-muted whitespace-nowrap">{{ trans('pages.categories.sorting') }}</label>
+                        <select id="product-filter" class="form-select field">
+                            {% for sort in sort_options %}
+                                <option value="{{ sort.id }}" {{ sort.is_selected ? 'selected' : '' }}>{{ sort.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if category and category.sub_categories|length %}
+                <div class="flex flex-wrap gap-2 mb-6">
+                    {% for sub in category.sub_categories %}
+                        <a href="{{ sub.url }}" class="chip">{{ sub.name }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% hook 'product:index.items.start' %}
+            <salla-products-list source="{{ page.slug }}" source-value="{{ page.id }}" {{ filters ? 'filters-results' : '' }}></salla-products-list>
+            {% hook 'product:index.items.end' %}
+        </div>
+    </div>
+
+    <div class="s-blocks-wrapper">{% hook 'product.index.after_products_group_with_filter' %}</div>
+{% endblock %}
+{% block scripts %}
+    <script defer src="{{ 'product.js' | asset }}"></script>
+{% endblock %}

@@ -1,0 +1,55 @@
+@layer components {
+    .store-header {
+        @apply relative z-40 bg-white;
+        &.is-sticky { @apply sticky top-0; }
+        &.is-scrolled .main-nav { @apply shadow-soft; }
+    }
+
+    .announcement-bar {
+        @apply bg-primary text-primary-reverse text-center text-xs sm:text-sm py-2 font-bold;
+    }
+
+    .top-bar {
+        @apply hidden md:block border-b border-line text-xs text-muted py-1.5;
+        &__btn { @apply inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-sand; }
+    }
+
+    .main-nav { @apply bg-white transition-shadow duration-300; }
+
+    .brand {
+        @apply shrink-0 flex items-center;
+        img { @apply h-10 lg:h-12 w-auto object-contain; }
+    }
+
+    .nav-icon-btn {
+        @apply inline-flex items-center justify-center w-10 h-10 rounded-full text-xl text-ink transition-colors;
+        &:hover { @apply bg-sand text-primary; }
+    }
+
+    /* القائمة الرئيسية على سطح المكتب */
+    .primary-menu {
+        salla-menu > ul, .s-menu-topnav-list, ul.main-menu {
+            @apply flex items-center gap-1;
+        }
+        a { @apply block px-3 py-2 rounded text-sm font-bold; }
+        a:hover { @apply bg-sand; }
+    }
+
+    /* درج الجوال — ينزلق من جهة البداية */
+    .mobile-drawer {
+        @apply fixed inset-0 z-50 invisible;
+        &__backdrop { @apply absolute inset-0 bg-ink/40 opacity-0 transition-opacity duration-300; }
+        &__panel {
+            @apply absolute top-0 bottom-0 start-0 w-[85%] max-w-sm bg-white flex flex-col transition-transform duration-300;
+            transform: translateX(100%);
+        }
+        &.is-open { @apply visible; }
+        &.is-open &__backdrop { @apply opacity-100; }
+        &.is-open &__panel { transform: translateX(0); }
+
+        ul { @apply flex flex-col; }
+        li { @apply border-b border-line last:border-0; }
+        a { @apply block py-3 font-bold; }
+    }
+    [dir="ltr"] .mobile-drawer__panel { transform: translateX(-100%); }
+}

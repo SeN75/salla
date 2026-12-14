@@ -1,0 +1,73 @@
+@layer components {
+    .home-blocks { @apply pb-16; }
+
+    .s-block {
+        @apply mt-10 lg:mt-16;
+        &:first-child { @apply mt-0; }
+        &--tinted { @apply bg-white py-12 lg:py-16; }
+    }
+
+    .reveal {
+        @apply opacity-0 translate-y-4 transition duration-700;
+        &.is-visible { @apply opacity-100 translate-y-0; }
+    }
+
+    .section-head {
+        @apply flex items-end justify-between gap-4 mb-6;
+    }
+    .section-title { @apply text-xl lg:text-2xl font-bold; }
+    .section-subtitle { @apply text-sm text-muted mt-1; }
+
+    /* البنر الرئيسي */
+    .hero-slide {
+        @apply relative min-h-hero lg:min-h-[560px] flex items-center overflow-hidden bg-ink;
+        &__img { @apply absolute inset-0 w-full h-full object-cover; }
+        &__overlay {
+            @apply absolute inset-0;
+            /* التدرج يبدأ من جهة النص (البداية) */
+            background: linear-gradient(to left, rgba(17, 17, 17, .65), rgba(17, 17, 17, .05));
+        }
+        &__content { @apply relative z-[1] py-16 text-white text-start; }
+        &__title { @apply text-3xl md:text-5xl font-bold leading-tight mb-4; }
+        &__desc { @apply text-base md:text-lg opacity-90 mb-8 leading-8; }
+    }
+    [dir="ltr"] .hero-slide__overlay {
+        background: linear-gradient(to right, rgba(17, 17, 17, .65), rgba(17, 17, 17, .05));
+    }
+
+    /* روابط التصنيفات */
+    .cat-link {
+        @apply flex flex-col items-center gap-3 p-4 bg-white rounded-card shadow-soft text-center transition-all duration-200;
+        &__icon { @apply w-14 h-14 rounded-full bg-primary-l text-primary text-2xl flex items-center justify-center transition-colors; }
+        &__title { @apply text-sm font-bold; }
+        &:hover { @apply -translate-y-0.5 shadow-lift text-ink; }
+        &:hover &__icon { @apply bg-primary text-primary-reverse; }
+    }
+
+    /* البنرات */
+    .promo-banner {
+        @apply relative block overflow-hidden rounded-card aspect-[16/9] bg-white;
+        &--wide { @apply aspect-[21/7]; }
+        img { @apply w-full h-full object-cover transition-transform duration-500; }
+        &:hover img { @apply scale-105; }
+        &__title {
+            @apply absolute bottom-4 start-4 bg-white/95 text-ink px-4 py-2 rounded font-bold text-sm;
+        }
+    }
+
+    /* المميزات */
+    .features-grid {
+        @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-white rounded-card shadow-soft p-6;
+    }
+    .feature-item {
+        @apply flex items-start gap-4;
+        &__icon { @apply w-12 h-12 shrink-0 rounded-full bg-primary-l text-primary text-xl flex items-center justify-center; }
+    }
+
+    /* آراء العملاء */
+    .testimonial {
+        @apply bg-sand rounded-card p-6 relative;
+        &__quote { @apply text-3xl text-primary opacity-30 block mb-3; }
+        &__avatar { @apply w-10 h-10 rounded-full bg-primary text-primary-reverse font-bold flex items-center justify-center; }
+    }
+}

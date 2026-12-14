@@ -1,0 +1,33 @@
+{#
+| Variable                       | Type     | Description |
+|--------------------------------|----------|-------------|
+| component.slides[].image       | string   |             |
+| component.slides[].title       | ?string  |             |
+| component.slides[].description | ?string  |             |
+| component.slides[].button      | ?string  |             |
+| component.slides[].url         | ?string  |             |
+| position                       | int      | ترتيب العنصر في الصفحة الرئيسية |
+#}
+<section component-id="{{ componentId }}" class="s-block s-block--hero">
+    <salla-slider id="hero-slider-{{ position }}" type="fullwidth" auto-play static-when-single
+                  {{ component.slides|length > 1 ? '' : 'show-controls="false"' }}>
+        <div slot="items">
+            {% for slide in component.slides %}
+                <div class="swiper-slide hero-slide">
+                    <img src="{{ slide.image }}" alt="{{ slide.title }}" class="hero-slide__img"
+                         loading="{{ loop.first and position == 0 ? 'eager' : 'lazy' }}">
+                    <div class="hero-slide__overlay"></div>
+                    <div class="container hero-slide__content">
+                        <div class="max-w-xl">
+                            {% if slide.title %}<h2 class="hero-slide__title">{{ slide.title }}</h2>{% endif %}
+                            {% if slide.description %}<p class="hero-slide__desc">{{ slide.description }}</p>{% endif %}
+                            {% if slide.button and slide.url %}
+                                <a href="{{ slide.url }}" class="btn btn--primary btn--lg">{{ slide.button }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </salla-slider>
+</section>

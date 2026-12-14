@@ -1,0 +1,21 @@
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded font-bold text-sm transition-all duration-200 whitespace-nowrap;
+        &:active { transform: translateY(1px); }
+
+        &--primary {
+            @apply bg-primary text-primary-reverse;
+            &:hover { @apply bg-primary-d text-primary-reverse; }
+        }
+        &--outline {
+            @apply border border-line bg-white;
+            &:hover { @apply border-primary text-primary; }
+        }
+        &--lg { @apply px-8 py-3.5 text-base; }
+    }
+
+    .link-more {
+        @apply inline-flex items-center gap-1 text-sm font-bold text-primary;
+        &:hover { @apply text-primary-d; }
+    }
+}

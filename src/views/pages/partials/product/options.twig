@@ -1,0 +1,11 @@
+{#
+  خيارات المنتج (مقاس، لون، نص، تاريخ...) — يستخدمه صفحة المنتج وصفحة السلة.
+  | product.options | ?ProductOption *Collection |
+#}
+{% if product.options|length %}
+    <salla-product-options options="{{ product.options }}" product-id="{{ product.id }}"></salla-product-options>
+{% endif %}
+
+{% if product.has_bundle_products %}
+    <salla-multiple-bundle-product bundle-sections='{{ product|json_encode }}'></salla-multiple-bundle-product>
+{% endif %}
