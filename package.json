@@ -18,6 +18,7 @@
     "@babel/plugin-transform-runtime": "^7.25.9",
     "@babel/preset-env": "^7.26.0",
     "@babel/runtime": "^7.26.0",
+    "@salla.sa/cli": "^3.2.72",
     "@salla.sa/twilight": "^2.14.551",
     "@salla.sa/twilight-components": "^2.14.551",
     "autoprefixer": "^10.4.20",
