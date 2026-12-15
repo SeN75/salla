@@ -37,7 +37,7 @@ const homeData = {
 Twig.extendFunction('trans', k => get(ar, k) || k);
 Twig.extendFunction('link', () => '#');
 Twig.extendFunction('is_page', p => p === PAGE);
-Twig.extendFilter('cdn', v => v); Twig.extendFilter('asset', v => v);
+Twig.extendFilter('cdn', v => String(v).startsWith('fonts/') ? 'https://cdn.salla.network/' + v : v); Twig.extendFilter('asset', v => v);
 Twig.extendFilter('money', v => v + ' ر.س'); Twig.extendFilter('is_placeholder', () => false);
 const settings = {heading_font: 'Changa', enable_animations: true, mobile_bottom_nav: true, show_trust_badges: true,
   header_is_sticky: true, announcement_enabled: true, announcement_text: 'إعلان المتجر يظهر هنا', show_breadcrumbs: true};
@@ -78,9 +78,11 @@ html = html.replace('</head>', `<style>
 salla-menu{display:flex} salla-menu::before{content:"الرئيسية    العبايات    العطور    الحقائب    الهدايا    العروض    الماركات";white-space:pre;font-weight:700}
 .store-footer salla-menu::before{content:"من نحن\\Aسياسة الاسترجاع\\Aالشحن والتوصيل";white-space:pre-line;font-weight:400;line-height:2.2;color:var(--color-on-ink-muted)}
 .mobile-drawer salla-menu::before{white-space:normal}
-salla-search[inline]{display:flex;align-items:center;height:48px;padding:0 var(--space-md);border:1px solid var(--color-muted);color:var(--color-muted)} salla-search[inline]::before{content:"ابحث عن منتج"}
+salla-search[inline]{display:flex;align-items:center;height:48px;padding:0 var(--space-md);border:1px solid var(--color-muted);color:var(--color-muted)} salla-search[inline]::before{content:"البحث يعمل في معاينة سلة فقط"}
 salla-cart-summary,salla-user-menu{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;font-size:var(--text-xl)}
-salla-user-menu::before{content:"\\25CB"} salla-cart-summary::before{content:"\\25A1"}
+salla-user-menu,salla-cart-summary{width:auto;padding:0 var(--space-xs);font-size:var(--text-sm);color:var(--color-muted)} salla-user-menu::before{content:"حسابي"} salla-cart-summary::before{content:"السلة"}
+.preview-note{position:fixed;bottom:var(--space-md);inset-inline-start:var(--space-md);z-index:var(--z-toast);max-width:340px;padding:var(--space-sm) var(--space-md);background:var(--color-ink);color:var(--color-paper);font-size:var(--text-sm);line-height:1.6}
+.preview-note button{margin-inline-start:var(--space-xs);text-decoration:underline}
 .mock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-xl) var(--gap-columns)} @media(max-width:640px){.mock-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg) var(--space-md)}}
 salla-add-product-button .s-button-element{display:flex;width:100%;min-height:inherit;align-items:center;justify-content:center;padding:0 var(--space-md);background:none;border:0;color:inherit;font:inherit;white-space:nowrap;cursor:pointer} salla-add-product-button{display:flex;min-height:48px;align-items:center;justify-content:center;gap:var(--space-xs);background:var(--color-ink);color:var(--color-paper);font-weight:700}
 salla-add-product-button.wpc-add{min-height:44px;background:transparent;color:var(--color-ink);border:1px solid var(--color-ink)}
@@ -90,7 +92,7 @@ salla-quantity-input{display:flex;width:120px;border:1px solid var(--color-ink);
 salla-rating-stars::before{content:"4.8 من 5، 126 تقييماً";color:var(--color-ink-2);font-size:var(--text-sm)}
 salla-social-share,salla-installment,salla-metadata,salla-offer,salla-comments,salla-trust-badges,salla-payments,salla-social,salla-apps-icons,salla-breadcrumb{display:none}
 </style></head>`);
-html = html.replace('</body>', `<script>
+html = html.replace('</body>', `<div class="preview-note" role="note">معاينة محلية: البحث والسلة والحساب والقوائم مكونات من سلة، تعمل فقط في <b>npx salla theme preview</b> أو على المتجر. <button type="button" onclick="this.parentElement.remove()">إخفاء</button></div><script>
 window.salla = {config: {get: k => ({'theme.settings.placeholder': ''})[k], isGuest: () => true}, url: {asset: v => v, is_placeholder: () => false},
   lang: {get: k => ({'pages.cart.add_to_cart': 'أضف للسلة', 'pages.products.out_of_stock': 'نفدت الكمية'})[k] || k, onLoaded: () => {}},
   storage: {get: (k, d) => d}, helpers: {number: n => String(n).replace(/\\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])}, money: v => Number(v).toLocaleString('ar-SA') + ' ر.س', wishlist: {toggle(){}}};
