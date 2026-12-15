@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import themeTranslations from 'virtual:twilight/theme-translations';
@@ -163,7 +163,8 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   }, []);
 
   // WAHA: حركة التمرير وخط التقدم
-  const progressRef = useWahaMotion();
+  const mainRef = useRef<HTMLElement>(null);
+  const progressRef = useWahaMotion(mainRef);
 
   const imgRatio = productImageRatio(theme?.settings?.product_card_img_ratio);
   const squarePhotos = squarePhotosCover(theme?.settings?.squar_photo_bg_image_size)
@@ -180,7 +181,7 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
         <div ref={progressRef} className="waha-progress" aria-hidden="true" />
         <Header navOpen={navOpen} onNavOpenChange={setNavOpen} />
         <MobilePageTitleBar />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1" ref={mainRef}>
           {children}
         </main>
         {/* Not in a Suspense boundary, so the footer hydrates with the page. App snippets run

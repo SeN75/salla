@@ -117,10 +117,10 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
 
         <HookSlot name="product:start" />
 
-        <div className="flex flex-col items-start md:flex-row" id={`product-${product.id}`}>
+        <div className="waha-product flex flex-col items-start md:flex-row" id={`product-${product.id}`}>
           <ProductGallery product={product} />
 
-          <div className="main-content md:sticky md:overflow-hidden md:top-24 w-full md:w-2/4 md:pb-16">
+          <div className="main-content waha-product__info md:sticky md:overflow-hidden md:top-24 w-full md:flex-1 md:min-w-0 md:pb-16">
             <HookSlot name="product:details.start" />
             {/* Loader product: like Twig, the header price stays the unit price; only the SKU and barcode are live */}
             <ProductDetails

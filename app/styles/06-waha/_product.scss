@@ -1,0 +1,259 @@
+/*
+ * صفحة المنتج بهوية واحة (app/components/product/ProductPage.tsx وما تحته).
+ * المعرض على 7 أعمدة والتفاصيل على 5. اسم المنتج بخط العناوين تحت خط الحبر،
+ * السعر كبير بخط المتجر، الأقسام مفصولة بخطوط شعرية، والزر حبر بعرض العمود.
+ */
+
+/* ---------- الشبكة ---------- */
+.waha-product {
+  padding-top: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .waha-product {
+    padding-top: var(--space-xl);
+  }
+}
+
+/* ---------- المعرض: زوايا مربعة، إطار شعري، مصغرات مربعة ---------- */
+.waha-product__gallery {
+  .details-slider,
+  .swiper,
+  .swiper-slide,
+  img {
+    border-radius: 0 !important;
+  }
+
+  .details-slider {
+    background: var(--color-paper-2);
+    outline: var(--rule-hair) solid var(--color-rule);
+    outline-offset: calc(var(--rule-hair) * -1);
+  }
+
+  [slot='thumbs'] .swiper-slide {
+    opacity: 0.55;
+    outline: var(--rule-hair) solid transparent;
+    outline-offset: calc(var(--rule-hair) * -1);
+    transition:
+      opacity var(--dur-short) var(--ease-out),
+      outline-color var(--dur-short) var(--ease-out);
+  }
+
+  [slot='thumbs'] .swiper-slide-thumb-active,
+  [slot='thumbs'] .swiper-slide:hover {
+    opacity: 1;
+    outline-color: var(--color-ink);
+  }
+
+  .promotion-title {
+    border-radius: 0 !important;
+    background: var(--color-ink) !important;
+    color: var(--color-on-ink) !important;
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+
+  .product-gallery__bar-btn {
+    border-radius: 0 !important;
+    background: var(--color-paper) !important;
+    color: var(--color-ink) !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ---------- التفاصيل ---------- */
+.waha-product__info {
+  color: var(--color-ink);
+}
+
+.waha-product__title {
+  position: relative;
+  margin: 0;
+  padding-top: var(--space-md);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-display-s);
+  line-height: 1.12;
+  color: var(--color-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: var(--rule-heavy);
+    background: var(--color-ink);
+  }
+}
+
+.waha-product__subtitle {
+  margin-top: var(--space-xs);
+  font-family: var(--font-read);
+  font-size: var(--text-lead) !important;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-ink-2) !important;
+}
+
+.waha-product__info .product-details__rating {
+  margin-top: var(--space-sm);
+}
+
+.waha-product__info .color-grey {
+  color: var(--color-muted);
+  font-size: var(--text-xs);
+}
+
+/* السعر */
+.waha-product__price,
+.waha-product__info .price-wrapper {
+  margin-block: var(--space-md) var(--space-sm);
+  align-items: baseline;
+}
+
+.waha-product__now {
+  font-family: var(--font-body);
+  font-size: var(--text-price) !important;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+
+  &.is-sale {
+    color: var(--color-accent);
+  }
+}
+
+.waha-product__was {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.waha-product__info .out-of-stock {
+  color: var(--color-ink) !important;
+  opacity: 1 !important;
+}
+
+/* الوصف بخط القراءة */
+.waha-product__info .product__description,
+.waha-product__info .article--main {
+  font-family: var(--font-read);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  color: var(--color-ink-2);
+  max-width: 65ch;
+}
+
+.waha-product__info .link--primary {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 100% 100% / 100% 2px no-repeat;
+  padding-bottom: 2px;
+}
+
+/* بلا نقاط نابضة زخرفية بجانب "متوفر" */
+.waha-product__info .animate-ping {
+  display: none;
+}
+
+.waha-product__info .text-green-700 {
+  color: var(--color-ink) !important;
+}
+
+.waha-product__info .text-red-800,
+.waha-product__info .\!text-red-800 {
+  color: var(--color-ink) !important;
+}
+
+/* ---------- النموذج: أقسام بخطوط شعرية، عناصر مربعة ---------- */
+.waha-product__info .product-form {
+  gap: 0 !important;
+  border-top: var(--rule-hair) solid var(--color-ink);
+
+  > * {
+    padding-block: var(--space-md);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+
+  > *:empty {
+    display: none;
+  }
+
+  .form-label,
+  label {
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  input,
+  select,
+  textarea,
+  .form-input,
+  .s-quantity-input-container,
+  .s-quantity-input-input,
+  .s-quantity-input-button {
+    border-radius: 0 !important;
+  }
+
+  .s-quantity-input-container {
+    border: var(--rule-hair) solid var(--color-ink) !important;
+  }
+}
+
+/* زر الإضافة: حبر بعرض العمود، 52px */
+.waha-product__info salla-add-product-button .s-button-btn,
+.waha-product__info salla-add-product-button .s-button-element,
+.sticky-product-bar__btn .s-button-btn {
+  min-height: 52px;
+  border-radius: 0 !important;
+  border: var(--rule-hair) solid var(--color-ink) !important;
+  background: var(--color-ink) !important;
+  color: var(--color-on-ink) !important;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out);
+
+  &:hover {
+    background: var(--color-accent) !important;
+    border-color: var(--color-accent) !important;
+    color: var(--color-accent-ink) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* "اشتر الآن" وأزرار الدفع السريع: بحدود حبر */
+.waha-product__info salla-add-product-button [fill='outline'] .s-button-btn,
+.waha-product__info .s-button-outline {
+  background: transparent !important;
+  color: var(--color-ink) !important;
+}
+
+/* شريط الشراء الثابت على الجوال: ورق بخط حبر فوقه */
+.sticky-product-bar {
+  background: var(--color-paper) !important;
+  border-top: var(--rule-heavy) solid var(--color-ink);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* ---------- ما تحت المنتج ---------- */
+.product-single .s-comments,
+.product-single salla-comments {
+  --s-radius: 0px;
+}
+
+.product-single .breadcrumbs,
+.product-single salla-breadcrumb {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}

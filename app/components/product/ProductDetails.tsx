@@ -69,9 +69,9 @@ export function ProductDetails({
 
       <div className="mb-2.5 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl md:text-2xl leading-10 font-bold text-gray-800">{product.name}</h1>
+          <h1 className="waha-product__title">{product.name}</h1>
           {product.subtitle && (
-            <h2 className="product-entry__sub-title text-sm text-gray-500 leading-6 font-normal">
+            <h2 className="product-entry__sub-title waha-product__subtitle">
               {product.subtitle}
             </h2>
           )}
@@ -211,20 +211,20 @@ function ProductPrice({ product }: { product: Product }) {
   const priceCurrency = getActiveCurrency(product.currency);
 
   return (
-    <div className="flex whitespace-nowrap gap-4 items-center mb-2.5">
+    <div className="waha-product__price flex whitespace-nowrap gap-4 items-center mb-2.5">
       <div
         className={`${product.is_on_sale ? '' : 'hidden'} space-x-2 rtl:space-x-reverse whitespace-nowrap`}
       >
-        <p className="text-red-800 font-bold text-xl inline-block">
+        <p className="waha-product__now is-sale inline-block">
           {product.sale_price} <CurrencySymbol currency={priceCurrency} />
         </p>
-        <span className="text-gray-500 line-through">
+        <span className="waha-product__was line-through">
           {product.regular_price} <CurrencySymbol currency={priceCurrency} />
         </span>
       </div>
       <div className={`gap-4 ${product.is_on_sale ? 'hidden' : 'flex'}`}>
         {product.starting_price && <span>{t('pages.products.starting_price')}</span>}
-        <p className="font-bold text-xl inline-block">
+        <p className="waha-product__now inline-block">
           {product.starting_price ?? product.price} <CurrencySymbol currency={priceCurrency} />
         </p>
       </div>

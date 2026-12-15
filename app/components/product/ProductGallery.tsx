@@ -278,7 +278,8 @@ function galleryClassName(product: Product, first: ProductImage | undefined): st
   return [
     'product-gallery',
     first?.three_d_image_url && 'product-gallery--model',
-    'sidebar relative md:top-24 w-full md:!w-2/4 rtl:ml-8 ltr:mr-8 pb-8 md:pb-16 overflow-hidden shrink-0',
+    // WAHA: المعرض على 7 من 12 عموداً، والتفاصيل على الباقي
+    'sidebar waha-product__gallery relative md:top-24 w-full md:!w-7/12 md:me-12 lg:me-16 pb-8 md:pb-16 overflow-hidden shrink-0',
     !product.has_metadata && 'md:sticky',
   ]
     .filter(Boolean)

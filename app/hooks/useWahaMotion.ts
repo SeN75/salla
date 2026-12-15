@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
 import { useDocumentClass } from '@salla.sa/twilight-theme-engine/hooks/useDocumentClass';
@@ -30,9 +30,9 @@ function inViewport(el: Element) {
  * - تُفعّل بإعداد "الحركة" (enable_animations) وتتوقف مع تقليل الحركة في النظام.
  * - العناصر الظاهرة عند فتح الصفحة لا تُخفى (حتى لا تومض)، والأقسام التي تُحمّل لاحقاً تتحرك عند ظهورها.
  * - تضيف فقط سمات data-reveal والكلاس is-in؛ لا تغيّر محتوى ما يرسمه React.
- * ترجع ref لخط تقدم التمرير.
+ * تستقبل ref لعنصر <main> وترجع ref لخط تقدم التمرير.
  */
-export function useWahaMotion() {
+export function useWahaMotion(mainRef: RefObject<HTMLElement | null>) {
   const { settings } = useTheme();
   const enabled = animationsEnabled(settings?.enable_animations);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -70,7 +70,8 @@ export function useWahaMotion() {
       io.observe(el);
     };
 
-    const root = document.getElementById('main-content') ?? document.body;
+    const root = mainRef.current;
+    if (!root) return;
     root.querySelectorAll(SELECTOR).forEach((el) => tag(el, false));
 
     // الأقسام من الرابع فما بعد تُركّب عند الاقتراب منها: نلتقطها قبل أن تُرسم
@@ -104,7 +105,7 @@ export function useWahaMotion() {
       window.removeEventListener('scroll', onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [enabled, pathname]);
+  }, [enabled, pathname, mainRef]);
 
   return progressRef;
 }
