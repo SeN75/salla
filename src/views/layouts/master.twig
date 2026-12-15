@@ -5,6 +5,8 @@
   - كل صفحة تمدّ هذا الملف: {% extends "layouts.master" %} ثم {% block content %}
 #}
 {% set corners = theme.settings.get('corners', 'medium') %}
+{% set heading_font = theme.settings.get('heading_font', 'Reem Kufi') %}
+{% set bottom_nav = theme.settings.get('mobile_bottom_nav', true) %}
 <!DOCTYPE html>
 <html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
 <head>
@@ -13,6 +15,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{ theme.settings.set('placeholder', 'images/placeholder.svg') }}
 
+    {# بطاقة المنتج المخصصة: تُحمَّل مبكراً حتى تستخدمها قوائم المنتجات بدل البطاقة الافتراضية #}
+    <script defer src="{{ 'product-card.js'|asset }}"></script>
     {% block head_scripts %}{% endblock %}
 
     <script data-cfasync="false">
@@ -29,10 +33,16 @@
         <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
     {% endif %}
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
+    {% if heading_font != 'inherit' %}
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ heading_font|replace({' ': '+'}) }}:wght@500;700&display=swap">
+    {% endif %}
 
     <style>
         :root {
             --font-main: '{{ theme.font.name ?? 'DINNextLTArabic-Regular' }}';
+            --font-display: {{ heading_font == 'inherit' ? 'var(--font-main)' : "'" ~ heading_font ~ "', var(--font-main)" }};
             --color-primary: {{ theme.color.primary }};
             --color-primary-dark: {{ theme.color.darker(0.15) }};
             --color-primary-light: {{ theme.color.lighter(0.9) }};
@@ -42,7 +52,7 @@
     </style>
     {% hook 'head:end' %}
 </head>
-<body id="app" class="theme-waha {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ theme.settings.get('footer_is_dark', true) ? 'footer-is-dark' : 'footer-is-light' }} {% hook 'body:classes' %}">
+<body id="app" class="theme-waha {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ theme.settings.get('footer_is_dark', true) ? 'footer-is-dark' : 'footer-is-light' }} {{ theme.settings.get('show_ornaments', true) ? 'has-ornaments' : '' }} card-style-{{ theme.settings.get('card_style', 'hover') }} {{ bottom_nav ? 'has-bottom-nav' : '' }} {% hook 'body:classes' %}">
 <a href="#main-content" class="skip-link">{{ trans('blocks.header.skip_to_content') }}</a>
 <noscript>لعرض المتجر بشكل كامل يرجى تفعيل JavaScript في المتصفح.</noscript>
 
@@ -56,6 +66,10 @@
 
     {% component 'footer.footer' %}
 </div>
+
+{% if bottom_nav %}
+    {% component 'footer.bottom-nav' %}
+{% endif %}
 
 {% hook 'body:end' %}
 

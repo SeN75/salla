@@ -64,6 +64,14 @@ class App {
     }
 
     initCartEvents() {
+        // عدّاد السلة في شريط الجوال السفلي
+        salla.cart.event.onUpdated(summary => {
+            document.querySelectorAll('[data-cart-count]').forEach(el => {
+                el.textContent = salla.helpers.number(summary.count);
+                el.classList.toggle('hidden', !summary.count);
+            });
+        });
+
         // تحريك صورة المنتج نحو أيقونة السلة عند الإضافة
         salla.cart.event.onItemAdded((response, productId) => {
             const image = document.querySelector(`#product-${productId} img`);

@@ -1,0 +1,16 @@
+{#
+| component.title    | ?string            |                  |
+| component.brands[] | Brand[]            | name, logo, url  |
+#}
+<section component-id="{{ componentId }}" class="s-block container">
+    {% if component.title %}
+        <div class="section-head justify-center text-center"><h2 class="section-title">{{ component.title }}</h2></div>
+    {% endif %}
+    <div class="brands-strip">
+        {% for brand in component.brands %}
+            <a href="{{ brand.url }}" class="brands-strip__item" title="{{ brand.name }}">
+                <img src="{{ brand.logo }}" alt="{{ brand.name }}" loading="lazy">
+            </a>
+        {% endfor %}
+    </div>
+</section>

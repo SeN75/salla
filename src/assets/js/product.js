@@ -18,13 +18,13 @@ class Product extends BasePage {
 
         salla.product.event.onPriceUpdated(res => {
             const data = res.data;
-            const total = document.querySelector('.total-price');
+            // السعر يظهر في مكانين: أعلى الصفحة وفي شريط الشراء الثابت على الجوال
+            document.querySelectorAll('.total-price').forEach(el => {
+                el.innerHTML = salla.money(data.price);
+                el.classList.toggle('text-danger', !!data.has_sale_price);
+            });
             const before = document.querySelector('.before-price');
-            if (total) total.innerHTML = salla.money(data.price);
-            if (before) {
-                before.innerHTML = data.has_sale_price ? salla.money(data.regular_price) : '';
-                total?.classList.toggle('text-danger', !!data.has_sale_price);
-            }
+            if (before) before.innerHTML = data.has_sale_price ? salla.money(data.regular_price) : '';
         });
     }
 }

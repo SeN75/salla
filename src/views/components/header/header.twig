@@ -50,7 +50,10 @@
             </nav>
 
             <div class="flex items-center gap-1 ms-auto">
-                <button type="button" class="nav-icon-btn" onclick="salla.event.dispatch('search::open')" aria-label="search">
+                <div class="header-search hidden xl:block w-64">
+                    <salla-search inline oval height="40"></salla-search>
+                </div>
+                <button type="button" class="nav-icon-btn xl:hidden" onclick="salla.event.dispatch('search::open')" aria-label="search">
                     <i class="sicon-search"></i>
                 </button>
                 <salla-user-menu avatar-only show-header show-trigger></salla-user-menu>

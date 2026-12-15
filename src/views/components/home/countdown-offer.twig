@@ -1,0 +1,32 @@
+{#
+| component.title           | string                |                         |
+| component.subtitle        | ?string               |                         |
+| component.end_date        | string                | YYYY-MM-DD              |
+| component.products        | Product[] *Collection | فارغة = منتجات التخفيضات |
+| component.display_all_url | ?string               |                         |
+#}
+<section component-id="{{ componentId }}" class="s-block container">
+    <div class="countdown-offer">
+        <div class="countdown-offer__head">
+            <div>
+                <span class="eyebrow eyebrow--light"><i class="sicon-fire"></i> {{ trans('blocks.home.limited_offer') }}</span>
+                <h2 class="countdown-offer__title">{{ component.title }}</h2>
+                {% if component.subtitle %}<p class="opacity-90 leading-7">{{ component.subtitle }}</p>{% endif %}
+            </div>
+            {% if component.end_date %}
+                <salla-count-down date="{{ component.end_date }}" end-of-day boxed labeled class="countdown-offer__timer"></salla-count-down>
+            {% endif %}
+        </div>
+        <salla-products-slider
+            slider-id="countdown-{{ position }}"
+            block-title=" "
+            {% if component.products|length %}
+                source="selected"
+                source-value="[{{ component.products|map(p => p.id)|join(',') }}]"
+            {% else %}
+                source="offers"
+            {% endif %}
+            {% if component.display_all_url and component.display_all_url != '#' %}display-all-url="{{ component.display_all_url }}"{% endif %}
+        ></salla-products-slider>
+    </div>
+</section>

@@ -10,6 +10,7 @@ const publicPath = file => path.resolve('public', file || '');
 module.exports = {
     entry: {
         app: [asset('styles/app.scss'), asset('js/app.js')],
+        'product-card': asset('js/partials/product-card.js'),
         home: asset('js/home.js'),
         product: asset('js/product.js'),
         checkout: asset('js/cart.js'),

@@ -14,7 +14,20 @@
     "home": {
       "display_all": "عرض الكل",
       "latest_products": "وصل حديثاً",
-      "what_customers_say": "ماذا يقول عملاؤنا"
+      "what_customers_say": "ماذا يقول عملاؤنا",
+      "limited_offer": "لفترة محدودة",
+      "shop_now": "تسوّق الآن"
+    },
+    "bottom_nav": {
+      "home": "الرئيسية",
+      "categories": "التصنيفات",
+      "search": "بحث",
+      "account": "حسابي"
+    },
+    "trust": {
+      "fast_shipping": "شحن سريع",
+      "easy_returns": "استرجاع سهل",
+      "secure_payment": "دفع آمن"
     }
   },
   "pages": {

@@ -8,7 +8,8 @@
 | component.slides[].url         | ?string  |             |
 | position                       | int      | ترتيب العنصر في الصفحة الرئيسية |
 #}
-<section component-id="{{ componentId }}" class="s-block s-block--hero">
+{% set height = component.height ?: 'lg' %}
+<section component-id="{{ componentId }}" class="s-block s-block--hero hero--{{ height }} {{ component.zoom_effect ? 'hero--zoom' : '' }}">
     <salla-slider id="hero-slider-{{ position }}" type="fullwidth" auto-play static-when-single
                   {{ component.slides|length > 1 ? '' : 'show-controls="false"' }}>
         <div slot="items">
@@ -18,7 +19,8 @@
                          loading="{{ loop.first and position == 0 ? 'eager' : 'lazy' }}">
                     <div class="hero-slide__overlay"></div>
                     <div class="container hero-slide__content">
-                        <div class="max-w-xl">
+                        <div class="max-w-xl hero-slide__inner">
+                            <span class="hero-slide__ornament" aria-hidden="true"></span>
                             {% if slide.title %}<h2 class="hero-slide__title">{{ slide.title }}</h2>{% endif %}
                             {% if slide.description %}<p class="hero-slide__desc">{{ slide.description }}</p>{% endif %}
                             {% if slide.button and slide.url %}

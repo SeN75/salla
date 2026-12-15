@@ -1,0 +1,17 @@
+{#
+| component.items[].text | string |                                  |
+| component.inverted     | bool   | خلفية بلون المتجر                |
+#}
+<section component-id="{{ componentId }}" class="s-block s-block--flush marquee {{ component.inverted ? 'marquee--inverted' : '' }}" aria-label="highlights">
+    {# نكرر المحتوى مرتين حتى تكون الحركة متصلة بلا فراغ #}
+    <div class="marquee__track">
+        {% for round in 1..2 %}
+            <div class="marquee__group" {{ round == 2 ? 'aria-hidden="true"' : '' }}>
+                {% for item in component.items %}
+                    <span class="marquee__item">{{ item.text }}</span>
+                    <span class="marquee__star" aria-hidden="true"></span>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+</section>

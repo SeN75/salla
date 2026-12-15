@@ -13,6 +13,7 @@ module.exports = {
         fontFamily: {
             sans: ['var(--font-main)', 'Tahoma', 'system-ui', 'sans-serif'],
             primary: 'var(--font-main)',
+            display: 'var(--font-display)',
         },
         extend: {
             colors: {

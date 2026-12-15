@@ -1,0 +1,28 @@
+{# شريط التنقل السفلي في الجوال — يمكن إيقافه من إعدادات الثيم #}
+<nav class="bottom-nav lg:hidden" aria-label="mobile navigation">
+    <a href="{{ link('/') }}" class="bottom-nav__item {{ is_page('index') ? 'is-active' : '' }}">
+        <i class="sicon-store"></i><span>{{ trans('blocks.bottom_nav.home') }}</span>
+    </a>
+    <button type="button" class="bottom-nav__item" data-toggle-menu aria-controls="mobile-menu">
+        <i class="sicon-list"></i><span>{{ trans('blocks.bottom_nav.categories') }}</span>
+    </button>
+    <button type="button" class="bottom-nav__item" onclick="salla.event.dispatch('search::open')">
+        <i class="sicon-search"></i><span>{{ trans('blocks.bottom_nav.search') }}</span>
+    </button>
+    <a href="{{ link('cart') }}" class="bottom-nav__item {{ is_page('cart') ? 'is-active' : '' }}">
+        <span class="relative">
+            <i class="sicon-shopping-bag"></i>
+            <b class="bottom-nav__count {{ cart.items_count ? '' : 'hidden' }}" data-cart-count>{{ cart.items_count }}</b>
+        </span>
+        <span>{{ trans('blocks.header.cart') }}</span>
+    </a>
+    {% if user.type == 'user' %}
+        <a href="{{ link('profile') }}" class="bottom-nav__item {{ page.slug starts with 'customer.' ? 'is-active' : '' }}">
+            <i class="sicon-user"></i><span>{{ trans('blocks.bottom_nav.account') }}</span>
+        </a>
+    {% else %}
+        <button type="button" class="bottom-nav__item" onclick="salla.event.dispatch('login::open')">
+            <i class="sicon-user"></i><span>{{ trans('blocks.bottom_nav.account') }}</span>
+        </button>
+    {% endif %}
+</nav>

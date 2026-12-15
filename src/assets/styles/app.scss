@@ -15,6 +15,7 @@
 @use 'partials/cart';
 @use 'partials/pages';
 @use 'partials/twilight';
+@use 'partials/identity';
 
 /* أي قواعد داخل @layer في الملفات أعلاه يضعها Tailwind في مكانها الصحيح */
 @tailwind base;

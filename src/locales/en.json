@@ -14,7 +14,20 @@
     "home": {
       "display_all": "View all",
       "latest_products": "New arrivals",
-      "what_customers_say": "What our customers say"
+      "what_customers_say": "What our customers say",
+      "limited_offer": "Limited time",
+      "shop_now": "Shop now"
+    },
+    "bottom_nav": {
+      "home": "Home",
+      "categories": "Categories",
+      "search": "Search",
+      "account": "Account"
+    },
+    "trust": {
+      "fast_shipping": "Fast shipping",
+      "easy_returns": "Easy returns",
+      "secure_payment": "Secure payment"
     }
   },
   "pages": {

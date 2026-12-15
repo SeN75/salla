@@ -94,7 +94,11 @@
 
                     {% include 'pages.partials.product.options' %}
 
-                    <div class="flex items-stretch gap-3">
+                    {# على الجوال يثبت هذا الشريط أسفل الشاشة مع السعر #}
+                    <div class="product-buy-bar flex items-stretch gap-3">
+                        <div class="product-buy-bar__price lg:hidden">
+                            <span class="total-price font-bold {{ product.is_on_sale ? 'text-danger' : '' }}">{{ product.is_on_sale ? product.sale_price|money : (product.starting_price ? product.starting_price|money : product.price|money) }}</span>
+                        </div>
                         {% if not product.is_out_of_stock and product.type != 'donating' %}
                             <salla-quantity-input max="{{ product.max_quantity }}" value="1" name="quantity"></salla-quantity-input>
                         {% endif %}
@@ -117,6 +121,14 @@
                     </div>
                 </form>
                 {% hook 'product:single.form.end' %}
+
+                {% if theme.settings.get('show_trust_badges', true) %}
+                    <ul class="trust-row">
+                        <li><i class="sicon-shipping-fast rtl-flip"></i><span>{{ trans('blocks.trust.fast_shipping') }}</span></li>
+                        <li><i class="sicon-rotate"></i><span>{{ trans('blocks.trust.easy_returns') }}</span></li>
+                        <li><i class="sicon-check-circle"></i><span>{{ trans('blocks.trust.secure_payment') }}</span></li>
+                    </ul>
+                {% endif %}
 
                 <div class="flex items-center gap-3 mt-5">
                     <salla-button shape="icon" fill="outline" color="light" aria-label="wishlist"
