@@ -93,5 +93,8 @@
   "blocks.order_options.subtitle": "Choose from the available options.",
   "blocks.order_options.continue": "Continue",
   "blocks.order_options.total": "Total",
-  "blocks.order_options.required_message": "Please fill in the required fields"
+  "blocks.order_options.required_message": "Please fill in the required fields",
+  "pages.products.discount": "Save",
+  "blocks.home.play": "Play",
+  "blocks.home.pause": "Pause"
 }

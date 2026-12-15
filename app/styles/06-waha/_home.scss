@@ -1,0 +1,726 @@
+/*
+ * أقسام واحة في الرئيسية (app/components/home/waha) ومكوناتها المشتركة.
+ */
+
+/* ---------- مشترك ---------- */
+.s-block--waha-hero,
+.s-block--waha-categories,
+.s-block--waha-split,
+.s-block--waha-features {
+  margin-block: var(--space-3xl) 0;
+}
+
+.s-block--waha-hero {
+  margin-block-start: 0;
+}
+
+@media (min-width: 1024px) {
+  .s-block--waha-categories,
+  .s-block--waha-split,
+  .s-block--waha-features {
+    margin-block-start: var(--section-gap-s);
+  }
+}
+
+.waha-head {
+  position: relative;
+  padding-top: var(--space-md);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+
+  .waha-head__title {
+    flex: 1 1 auto;
+    margin: 0;
+    padding-top: 0;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  /* خط الحبر على عرض الصف كله، فوق العنوان ورابط "عرض الكل" */
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: var(--rule-heavy);
+    background: var(--color-ink);
+    transform-origin: right;
+  }
+}
+
+[dir='ltr'] .waha-head::before {
+  transform-origin: left;
+}
+
+.waha-link {
+  flex: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-ink);
+  padding-bottom: 2px;
+  background: linear-gradient(var(--color-accent), var(--color-accent)) 100% 100% / 100% 2px no-repeat;
+  transition: background-size var(--dur-long) var(--ease-out);
+
+  &:hover {
+    background-size: 0 2px;
+  }
+}
+
+.waha-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: var(--space-xl);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 700;
+  white-space: nowrap;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 0;
+  transition: color var(--dur-long) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--ink {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+
+    &::before {
+      background: var(--color-accent);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent-ink);
+      border-color: var(--color-accent);
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--color-ink);
+
+    &::before {
+      background: var(--color-ink);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-on-ink);
+    }
+  }
+
+  &--paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-color: var(--color-paper);
+
+    &::before {
+      background: var(--color-accent);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent-ink);
+    }
+  }
+}
+
+/* ---------- البنر الرئيسي ---------- */
+.waha-hero {
+  --hero-h: clamp(440px, 62vh, 620px);
+  padding-block: var(--space-xl) 0;
+}
+
+.waha-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: end;
+}
+
+.waha-hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-heavy) solid var(--color-ink);
+  min-width: 0;
+}
+
+.waha-hero__title {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1.08;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+.waha-hero__lead {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--font-read);
+  font-size: var(--text-lead);
+  line-height: 1.75;
+  color: var(--color-ink-2);
+}
+
+.waha-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.waha-hero__media {
+  position: relative;
+  overflow: hidden;
+  height: min(var(--hero-h), 120vw);
+  background: var(--color-paper-2);
+  outline: var(--rule-hair) solid var(--color-rule);
+  outline-offset: calc(var(--rule-hair) * -1);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 1024px) {
+  .waha-hero--stage .waha-hero__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap-columns);
+  }
+
+  .waha-hero--stage .waha-hero__media {
+    height: var(--hero-h);
+  }
+
+  .waha-hero--stage .waha-hero__text {
+    padding-bottom: var(--space-md);
+  }
+}
+
+/* الشكل الثاني: صورة بعرض الشاشة ولوح ورقي فوقها عند البداية */
+.waha-hero--full {
+  padding-top: 0;
+
+  .waha-hero__grid {
+    position: relative;
+    max-width: none;
+    padding: 0;
+    display: block;
+  }
+
+  .waha-hero__media {
+    height: clamp(480px, 78vh, 820px);
+    outline: 0;
+  }
+
+  .waha-hero__text {
+    position: relative;
+    z-index: 1;
+    margin: calc(var(--space-2xl) * -1) var(--space-md) 0;
+    padding: var(--space-lg);
+    background: var(--color-paper);
+  }
+}
+
+@media (min-width: 1024px) {
+  .waha-hero--full .waha-hero__text {
+    position: absolute;
+    inset-block-end: var(--space-2xl);
+    inset-inline-start: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+    width: min(560px, 42vw);
+    margin: 0;
+    padding: var(--space-xl);
+  }
+}
+
+/* العنوان يصعد كلمة كلمة عند فتح الصفحة */
+.waha-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+  vertical-align: top;
+}
+
+.waha-word__i {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.waha-motion {
+    .waha-word__i {
+      animation: waha-word-in 900ms var(--ease-out) both;
+      animation-delay: calc(160ms + var(--w, 0) * 90ms);
+    }
+
+    .waha-hero__lead,
+    .waha-hero__actions {
+      animation: waha-rise-in 900ms var(--ease-out) both;
+      animation-delay: 520ms;
+    }
+
+    .waha-hero__actions {
+      animation-delay: 640ms;
+    }
+
+    .waha-hero__text {
+      animation: waha-rule-in 1100ms var(--ease-out) both;
+    }
+
+    .waha-hero__media {
+      animation: waha-wipe-in 1300ms var(--ease-in-out) both;
+      animation-delay: 120ms;
+    }
+
+    .waha-hero__media img {
+      animation: waha-settle 1800ms var(--ease-out) both;
+      animation-delay: 120ms;
+    }
+  }
+}
+
+@keyframes waha-word-in {
+  from {
+    transform: translateY(110%) rotate(3deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes waha-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* خط الحبر فوق النص: نرسمه بتدرج الحد الأعلى عبر clip-path على العنصر كله */
+@keyframes waha-rule-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes waha-wipe-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes waha-settle {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: none;
+  }
+}
+
+[dir='ltr'] .waha-hero__text,
+[dir='ltr'] .waha-hero__media {
+  animation-name: waha-wipe-in-ltr !important;
+}
+
+@keyframes waha-wipe-in-ltr {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- فهرس التصنيفات ---------- */
+.waha-cats__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.waha-cats__item {
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.waha-cats__link {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 88px;
+  padding-inline: var(--space-sm);
+  color: var(--color-ink);
+  transition: color var(--dur-long) var(--ease-out);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-ink);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--dur-long) var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-on-ink);
+
+    &::before {
+      transform: scaleY(1);
+    }
+
+    .waha-cats__thumb {
+      opacity: 1;
+      transform: none;
+    }
+
+    .waha-cats__arrow {
+      transform: translateX(-6px);
+    }
+  }
+}
+
+.waha-cats__num {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.waha-cats__link:hover .waha-cats__num {
+  color: var(--color-on-ink-muted);
+}
+
+.waha-cats__name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.5rem, 1.6vw + 1rem, 2.5rem);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.waha-cats__thumb {
+  display: block;
+  width: 96px;
+  height: 64px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-long) var(--ease-out),
+    transform var(--dur-long) var(--ease-out);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.waha-cats__arrow {
+  font-size: 1.25rem;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+[dir='ltr'] .waha-cats__arrow {
+  transform: scaleX(-1);
+}
+
+[dir='ltr'] .waha-cats__link:hover .waha-cats__arrow {
+  transform: scaleX(-1) translateX(-6px);
+}
+
+@media (max-width: 767.98px) {
+  .waha-cats__link {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    min-height: 64px;
+  }
+
+  .waha-cats__thumb {
+    display: none;
+  }
+}
+
+/* ---------- البنر المقسوم ---------- */
+.waha-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.waha-split__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--color-paper-2);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.waha-split__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.waha-split__title {
+  margin: 0;
+}
+
+.waha-split__lead {
+  margin: 0;
+  max-width: 40ch;
+  font-family: var(--font-read);
+  font-size: var(--text-lead);
+  line-height: 1.8;
+  color: var(--color-ink-2);
+}
+
+@media (min-width: 1024px) {
+  .waha-split {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-2xl);
+  }
+
+  .waha-split--reverse {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+    .waha-split__media {
+      order: 2;
+    }
+  }
+}
+
+.waha-split--dark {
+  padding-block: var(--space-xl);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  /* شريط حبر بعرض الشاشة بدون عنصر إضافي */
+  border-image: linear-gradient(var(--color-ink), var(--color-ink)) fill 0 / / 0 100vmax;
+
+  .waha-split__title {
+    color: var(--color-on-ink);
+
+    &::before {
+      background: var(--color-on-ink);
+    }
+  }
+
+  .waha-split__lead {
+    color: var(--color-on-ink-muted);
+  }
+}
+
+/* ---------- مزايا المتجر ---------- */
+.waha-features__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.waha-features__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-lg) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.waha-features__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.waha-features__icon {
+  font-size: 1.5rem;
+  color: var(--color-ink);
+}
+
+.waha-features__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.waha-features__text {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .waha-features__list.count-2,
+  .waha-features__list.count-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .waha-features__list.count-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .waha-features__item {
+    padding-inline: var(--space-lg);
+    border-bottom: 0;
+    border-inline-start: var(--rule-hair) solid var(--color-rule);
+
+    &:first-child {
+      border-inline-start: 0;
+      padding-inline-start: 0;
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .waha-features__list.count-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- الشريط المتحرك ---------- */
+.waha-marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-md);
+  margin-block-start: var(--space-3xl);
+  border-block: var(--rule-hair) solid var(--color-ink);
+
+  &--dark {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    border-color: var(--color-ink);
+  }
+}
+
+.waha-marquee__track {
+  display: flex;
+  width: max-content;
+}
+
+.waha-marquee__row {
+  display: flex;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waha-marquee__item {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.5rem, 2vw + 0.75rem, 2.75rem);
+  line-height: 1.3;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    width: 0.4em;
+    height: 0.4em;
+    margin-inline: var(--space-xl);
+    background: var(--color-accent);
+    transform: rotate(45deg);
+  }
+}
+
+.waha-marquee__toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 52px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-inline-start: var(--rule-hair) solid currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.waha-motion .waha-marquee__track {
+    animation: waha-marquee 32s linear infinite;
+  }
+
+  html.waha-motion .waha-marquee:hover .waha-marquee__track,
+  html.waha-motion .waha-marquee:focus-within .waha-marquee__track,
+  html.waha-motion .waha-marquee.is-paused .waha-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes waha-marquee {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+[dir='ltr'] .waha-marquee__track {
+  animation-name: waha-marquee-ltr;
+}
+
+@keyframes waha-marquee-ltr {
+  to {
+    transform: translateX(-50%);
+  }
+}

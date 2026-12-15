@@ -6,9 +6,12 @@ import { animationsEnabled } from '../lib/wahaSettings';
 
 /** ما يتحرك وكيف. التصميم في styles/06-waha/_motion.scss. */
 const REVEALS: Array<[kind: 'head' | 'wipe' | 'rise', selector: string]> = [
-  ['head', '.s-block__title, .s-products-carousel__title, .s-testimonials__title, .s-blog__title'],
-  ['wipe', '.s-block--fixed-banner a, .enhanced-square-banner'],
-  ['rise', '.s-product-card-entry, .s-blog-card, .s-block--store-features .s-block__content > *'],
+  [
+    'head',
+    '.waha-head, :is(.s-block__title, .s-products-carousel__title, .s-testimonials__title, .s-blog__title):not(.waha-head *)',
+  ],
+  ['wipe', '.s-block--fixed-banner a, .enhanced-square-banner, .waha-split__media'],
+  ['rise', '.s-product-card-entry, .s-blog-card, .waha-cats__item, .waha-features__item, .waha-split__text'],
 ];
 
 const SELECTOR = REVEALS.map(([, s]) => s).join(', ');

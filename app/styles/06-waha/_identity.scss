@@ -19,7 +19,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.app-inner {
+body .app-inner {
   background: var(--color-paper);
 }
 
@@ -109,65 +109,7 @@ h2,
   color: var(--color-on-ink);
 }
 
-/* ---------- كرت المنتج: إطار شعري، بلا ظل، سعر بخط المتجر ---------- */
-.s-product-card-entry {
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: transparent;
-}
-
-.s-product-card-image {
-  border-radius: 0 !important;
-  background: var(--color-paper-2);
-  overflow: hidden;
-
-  img {
-    border-radius: 0 !important;
-    transition: scale 900ms var(--ease-out);
-  }
-}
-
-.s-product-card-entry:hover .s-product-card-image img {
-  scale: 1.06;
-}
-
-.s-product-card-content-title {
-  font-family: var(--font-body);
-  font-weight: 600;
-  color: var(--color-ink);
-
-  a {
-    background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat;
-    transition: background-size var(--dur-long) var(--ease-out);
-  }
-
-  a:hover {
-    background-size: 100% 1px;
-  }
-}
-
-.s-product-card-content-subtitle {
-  color: var(--color-muted);
-}
-
-.s-product-card-price,
-.s-product-card-sale-price {
-  font-family: var(--font-body);
-  font-weight: 700;
-  color: var(--color-ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.s-product-card-sale-price h4,
-.s-product-card-sale-price span {
-  color: var(--color-accent);
-}
-
-.s-product-card-promotion-title {
-  border-radius: 0;
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-}
+/* كرت المنتج: انظر _card.scss */
 
 /* ---------- الفوتر: شريط حبر واحد ---------- */
 .store-footer {

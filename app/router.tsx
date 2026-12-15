@@ -30,6 +30,14 @@ import {
 import { PhotosSliderWithText } from './components/home/PhotosSliderWithText';
 import { registerThemeHooks } from './hooks';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
+import { WahaProductCard } from './components/product/WahaProductCard';
+import {
+  WahaCategoryIndex,
+  WahaFeatures,
+  WahaHero,
+  WahaMarquee,
+  WahaSplit,
+} from './components/home/waha';
 
 const ProductListPage = lazy(() =>
   import('./components/product/ProductListPage').then((m) => ({ default: m.ProductListPage }))
@@ -37,6 +45,10 @@ const ProductListPage = lazy(() =>
 
 // Register theme-level hooks (AddProductToast, DigitalFilesSettings, etc.)
 registerThemeHooks();
+
+// WAHA: كرت واحة في كل مكان يرسم فيه المحرك كرت منتج. التسجيل ثم الاستبدال: الاستبدال وحده لا يعمل.
+registry.register('product:card', WahaProductCard);
+registry.override('product:card', WahaProductCard);
 
 registry.register('product:list-page', ProductListPage);
 registry.register('product:list-skeleton', ProductListSkeleton);
@@ -77,12 +89,24 @@ registerHomeComponents({
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
+  // WAHA: أقسام واحة (twilight.json: home.waha-*)
+  'waha-hero': WahaHero,
+  'waha-categories': WahaCategoryIndex,
+  'waha-split': WahaSplit,
+  'waha-features': WahaFeatures,
+  'waha-marquee': WahaMarquee,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
 // the literal `styleN` values; this covers the semantic `view_style`s too.
 // `custom-testimonials` gets `s-block--full-bg` so the gray band runs edge-to-edge.
 registerHomeComponentConfig({
+  // WAHA: ارتفاع محجوز للأقسام التي تُركّب عند التمرير، حتى لا تقفز الصفحة
+  'waha-hero': { className: 's-block s-block--waha-hero', height: 'clamp(560px, 70vh, 760px)' },
+  'waha-categories': { className: 's-block s-block--waha-categories', height: '520px' },
+  'waha-split': { className: 's-block s-block--waha-split', height: 'clamp(420px, 42vw, 640px)' },
+  'waha-features': { className: 's-block s-block--waha-features', height: '260px' },
+  'waha-marquee': { className: 's-block s-block--waha-marquee s-block--full-bg', height: '96px' },
   'featured-products': featuredProductsConfig,
   'featured-products-special-offer': featuredProductsConfig,
   'featured-products-special-product': featuredProductsConfig,
