@@ -16,6 +16,11 @@ const REVEAL_SELECTORS = [
     ['.hero-slide__text > *, .cat-index > li, .feature-item, .quote, .category-tile__text, .promo-banner__title, .split-banner__content > *, .countdown-offer__head > *, .brands-strip > li, .product-info > *, .store-footer__mast > *', 'rise'],
 ];
 
+// العناوين الكبيرة: تُقسَّم إلى كلمات ترتفع كلمة بعد كلمة (لا نقسم الحروف: العربية متصلة)
+const WORD_SELECTORS = '.hero-slide__title, .section-title, .split-banner__title, .countdown-offer__title, .store-footer__name, .page-title';
+// الصور التي تتحرك مع التمرير (Parallax)
+const PARALLAX_SELECTORS = '.hero-slide__media, .split-banner__media, .promo-banner__frame, .category-tile__frame';
+
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default class Motion {
@@ -30,9 +35,12 @@ export default class Motion {
             this.io.unobserve(entry.target);
         }), {rootMargin: '0px 0px -8% 0px', threshold: 0.05});
 
+        this.splitWords(document);
         this.tag(document);
         this.initHeroSlides();
         this.initHeaderOnScroll();
+        this.initParallax();
+        this.initProgress();
     }
 
     /** يضع data-reveal على العناصر ويرقّم الإخوة لتتابع الظهور (--i) */
@@ -46,6 +54,60 @@ export default class Motion {
                 this.io.observe(el);
             });
         });
+    }
+
+    /** يلف كل كلمة في عنوان بـ span حتى ترتفع من خلف حافة مخفية */
+    splitWords(root) {
+        root.querySelectorAll(WORD_SELECTORS).forEach(el => {
+            if (el.dataset.split || el.children.length) return;
+            const words = el.textContent.trim().split(/\s+/);
+            el.setAttribute('aria-label', el.textContent.trim());
+            el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span class="w__i" style="--w:${i}">${w.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]))}</span></span>`).join(' ');
+            el.dataset.split = 'true';
+            // العنوان داخل رأس قسم يتبع رأسه، وغيره يُراقَب وحده
+            if (!el.closest('.section-head, .listing-head')) {
+                el.setAttribute('data-reveal', 'words');
+                this.io.observe(el);
+            }
+        });
+    }
+
+    /** الصور تنزلق ببطء أبطأ من الصفحة (عمق) */
+    initParallax() {
+        const frames = [...document.querySelectorAll(PARALLAX_SELECTORS)];
+        if (!frames.length) return;
+        const active = new Set();
+        const vis = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting ? active.add(e.target) : active.delete(e.target)), {rootMargin: '10% 0px'});
+        frames.forEach(f => { f.classList.add('has-parallax'); vis.observe(f); });
+        let ticking = false;
+        const update = () => {
+            const vh = window.innerHeight;
+            active.forEach(f => {
+                const r = f.getBoundingClientRect();
+                // -1 عندما يكون الإطار أسفل الشاشة، 1 عندما يخرج من أعلاها
+                const p = Math.max(-1, Math.min(1, ((vh / 2) - (r.top + r.height / 2)) / ((vh + r.height) / 2)));
+                f.style.setProperty('--py', p.toFixed(3));
+            });
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive: true});
+        update();
+    }
+
+    /** شريط رفيع بلون المتجر أعلى الصفحة يمتلئ مع التمرير */
+    initProgress() {
+        const bar = document.createElement('div');
+        bar.className = 'scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+        let ticking = false;
+        const update = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive: true});
+        update();
     }
 
     /** تستدعيه بطاقة المنتج عند رسمها (البطاقات تُبنى بعد تحميل الصفحة) */

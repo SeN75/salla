@@ -106,7 +106,7 @@
     .marquee { position: relative; display: flex; align-items: center; border-block: var(--rule-hair) solid var(--color-ink); }
     .marquee--inverted { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
     .marquee__viewport { flex: 1; min-width: 0; overflow: hidden; }
-    .marquee__track { display: flex; width: max-content; animation: marquee-move 40s linear infinite; }
+    .marquee__track { display: flex; width: max-content; animation: marquee-move 26s linear infinite; }
     [dir="rtl"] .marquee__track { animation-name: marquee-move-rtl; }
     .marquee:not(.is-running) .marquee__track, .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
     .marquee__group { display: flex; align-items: center; flex-shrink: 0; }
