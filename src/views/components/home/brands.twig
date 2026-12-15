@@ -4,13 +4,15 @@
 #}
 <section component-id="{{ componentId }}" class="s-block container">
     {% if component.title %}
-        <div class="section-head justify-center text-center"><h2 class="section-title">{{ component.title }}</h2></div>
+        <div class="section-head"><h2 class="section-title">{{ component.title }}</h2></div>
     {% endif %}
-    <div class="brands-strip">
+    <ul class="brands-strip">
         {% for brand in component.brands %}
-            <a href="{{ brand.url }}" class="brands-strip__item" title="{{ brand.name }}">
-                <img src="{{ brand.logo }}" alt="{{ brand.name }}" loading="lazy">
-            </a>
+            <li>
+                <a href="{{ brand.url }}" class="brands-strip__item">
+                    <img src="{{ brand.logo }}" alt="{{ brand.name }}" loading="lazy">
+                </a>
+            </li>
         {% endfor %}
-    </div>
+    </ul>
 </section>

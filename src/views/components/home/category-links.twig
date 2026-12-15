@@ -5,19 +5,23 @@
 | component.links[].icon   | string   |             |
 | component.links[].title  | string   |             |
 | component.links[].url    | ?string  |             |
+
+  فهرس التصنيفات: أسماء التصنيفات بخط العناوين في جدول مسطّر، والأيقونة صغيرة بجانب الاسم.
 #}
 <section component-id="{{ componentId }}" class="s-block container">
     {% if component.title %}
         <div class="section-head"><h2 class="section-title">{{ component.title }}</h2></div>
     {% endif %}
-    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+    <ul class="cat-index {{ component.title ? '' : 'cat-index--ruled' }}">
         {% for link in component.links %}
             {% if link.title %}
-                <a href="{{ link.url ?: '#' }}" class="cat-link">
-                    <span class="cat-link__icon"><i class="{{ link.icon }}"></i></span>
-                    <span class="cat-link__title">{{ link.title }}</span>
-                </a>
+                <li>
+                    <a href="{{ link.url ?: '#' }}" class="cat-link">
+                        {% if link.icon %}<i class="{{ link.icon }} cat-link__icon" aria-hidden="true"></i>{% endif %}
+                        <span class="cat-link__title">{{ link.title }}</span>
+                    </a>
+                </li>
             {% endif %}
         {% endfor %}
-    </div>
+    </ul>
 </section>

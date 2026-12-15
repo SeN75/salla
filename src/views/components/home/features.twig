@@ -4,17 +4,19 @@
 | component.items[].icon        | string   |             |
 | component.items[].title       | string   |             |
 | component.items[].description | ?string  |             |
+
+  شريط المزايا: أعمدة يفصلها خط شعري، والأيقونة في السطر نفسه مع العنوان.
 #}
 <section component-id="{{ componentId }}" class="s-block container">
-    <div class="features-grid">
+    <ul class="features-ledger count-{{ component.items|length }}">
         {% for item in component.items %}
-            <div class="feature-item">
-                <span class="feature-item__icon"><i class="{{ item.icon }}"></i></span>
-                <div>
-                    <h3 class="font-bold mb-1">{{ item.title }}</h3>
-                    {% if item.description %}<p class="text-sm text-muted leading-6">{{ item.description }}</p>{% endif %}
+            <li class="feature-item">
+                <div class="feature-item__head">
+                    {% if item.icon %}<i class="{{ item.icon }}" aria-hidden="true"></i>{% endif %}
+                    <h3 class="feature-item__title">{{ item.title }}</h3>
                 </div>
-            </div>
+                {% if item.description %}<p class="feature-item__desc">{{ item.description }}</p>{% endif %}
+            </li>
         {% endfor %}
-    </div>
+    </ul>
 </section>

@@ -1,14 +1,9 @@
+/* قائمة المنتجات (التصنيف، العروض، البحث) */
 @layer components {
-    .product-gallery {
-        @apply bg-white rounded-card overflow-hidden shadow-soft;
-    }
-
-    .product-price {
-        &__current { @apply text-2xl font-bold; }
-        &__old { @apply text-muted line-through ms-2; }
-    }
-
-    .product-form salla-quantity-input { @apply shrink-0; }
-
-    .filters-panel { @apply bg-white rounded-card shadow-soft p-4; }
+    .listing-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md) var(--space-xl); padding-top: var(--space-lg); margin-bottom: var(--space-xl); border-top: var(--rule-heavy) solid var(--color-ink); }
+    .listing-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-xl) var(--gap-columns); align-items: start; }
+    .listing-layout--full { grid-template-columns: minmax(0, 1fr); }
+    .filters-panel { border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-md); }
+    @media (min-width: 48rem) { .filters-panel { position: sticky; top: calc(var(--header-h) + 72px); } }
+    @media (max-width: 47.99rem) { .listing-layout { grid-template-columns: minmax(0, 1fr); } }
 }

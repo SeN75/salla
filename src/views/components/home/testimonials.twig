@@ -5,26 +5,25 @@
 | component.items[].name  | string   |             |
 | component.items[].city  | ?string  |             |
 | component.items[].text  | string   |             |
+
+  آراء حقيقية يكتبها التاجر من لوحة التحكم. لا قيم افتراضية: إن لم تُضف آراء لا يظهر القسم.
 #}
-<section component-id="{{ componentId }}" class="s-block s-block--tinted">
-    <div class="container">
-        <div class="section-head justify-center text-center">
-            <h2 class="section-title">{{ component.title ?: trans('blocks.home.what_customers_say') }}</h2>
-        </div>
-        <div class="grid md:grid-cols-3 gap-4 lg:gap-6">
-            {% for item in component.items %}
-                <figure class="testimonial">
-                    <i class="sicon-chat-bubbles testimonial__quote" aria-hidden="true"></i>
-                    <blockquote class="leading-8 mb-5">{{ item.text }}</blockquote>
-                    <figcaption class="flex items-center gap-3">
-                        <span class="testimonial__avatar">{{ item.name|slice(0, 1) }}</span>
-                        <span>
-                            <b class="block">{{ item.name }}</b>
-                            {% if item.city %}<small class="text-muted">{{ item.city }}</small>{% endif %}
-                        </span>
-                    </figcaption>
-                </figure>
-            {% endfor %}
-        </div>
+{% set items = component.items|filter(i => i.text and i.name) %}
+{% if items|length %}
+<section component-id="{{ componentId }}" class="s-block container">
+    <div class="section-head">
+        <h2 class="section-title">{{ component.title ?: trans('blocks.home.what_customers_say') }}</h2>
+    </div>
+    <div class="quotes count-{{ items|length > 3 ? 'many' : items|length }}">
+        {% for item in items %}
+            <figure class="quote">
+                <blockquote class="quote__text">{{ item.text }}</blockquote>
+                <figcaption class="quote__by">
+                    <b>{{ item.name }}</b>
+                    {% if item.city %}<span>{{ item.city }}</span>{% endif %}
+                </figcaption>
+            </figure>
+        {% endfor %}
     </div>
 </section>
+{% endif %}

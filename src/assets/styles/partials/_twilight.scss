@@ -1,22 +1,27 @@
 /*
- * تخصيص مكونات Twilight (salla-*) لتتوافق مع هوية الثيم.
- * المكونات تقرأ متغيرات CSS العامة، فنكتفي بتعديلات بسيطة هنا.
+ * تخصيص مكونات Twilight (salla-*) لتتوافق مع المادة التحريرية:
+ * زوايا قائمة، أزرار بالحبر، بلا ظلال.
  */
 @layer components {
     :root {
-        --infinite-scroll-btn-bg: var(--color-primary);
+        --infinite-scroll-btn-bg: var(--color-accent);
     }
 
-    salla-breadcrumb {
-        @apply text-sm text-muted;
-    }
+    salla-count-down { font-variant-numeric: tabular-nums; }
+
+    salla-breadcrumb { font-size: var(--text-sm); color: var(--color-muted); }
 
     salla-add-product-button,
-    salla-add-product-button .s-button-element {
-        @apply w-full;
-    }
+    salla-add-product-button .s-button-element { width: 100%; }
 
-    salla-quantity-input .s-quantity-input-container {
-        @apply h-full rounded border-line;
-    }
+    .s-button-element { border-radius: 0 !important; box-shadow: none !important; min-height: 48px; font-weight: 700; white-space: nowrap; }
+    .s-button-primary, .s-button-solid { background: var(--color-ink) !important; color: var(--color-paper) !important; }
+    .s-button-element:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+    .s-button-outline { border-color: var(--color-ink) !important; color: var(--color-ink) !important; }
+
+    salla-quantity-input .s-quantity-input-container { height: 100%; min-height: 48px; border-radius: 0; border-color: var(--color-ink); }
+
+    .s-products-slider-wrapper, .s-slider-block__title { border-radius: 0; }
+    .s-slider-block__title { display: none; }
+    .s-products-list-wrapper { gap: var(--space-xl) var(--gap-columns) !important; }
 }

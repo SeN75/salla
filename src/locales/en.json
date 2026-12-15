@@ -3,7 +3,10 @@
     "header": {
       "cart": "Cart",
       "open_menu": "Open menu",
-      "skip_to_content": "Skip to content"
+      "skip_to_content": "Skip to content",
+      "search": "Search",
+      "main_menu": "Main menu",
+      "close_menu": "Close menu"
     },
     "footer": {
       "pages_links": "Useful links",
@@ -15,8 +18,10 @@
       "display_all": "View all",
       "latest_products": "New arrivals",
       "what_customers_say": "What our customers say",
-      "limited_offer": "Limited time",
-      "shop_now": "Shop now"
+      "highlights": "Store highlights",
+      "pause": "Pause",
+      "play": "Play",
+      "ends_in": "Offer ends in"
     },
     "bottom_nav": {
       "home": "Home",
@@ -48,7 +53,9 @@
       "title": "Page not found"
     },
     "products": {
-      "description": "Description"
+      "description": "Description",
+      "add_to_wishlist": "Add to wishlist",
+      "discount": "Save"
     }
   }
 }

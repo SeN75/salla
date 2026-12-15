@@ -1,5 +1,4 @@
 @layer components {
-    .cart-item {
-        &__remove { @apply absolute top-4 end-4; }
-    }
+    .cart-item { border-bottom: var(--rule-hair) solid var(--color-rule); }
+    .cart-item__remove { position: absolute; top: var(--space-md); inset-inline-end: var(--space-md); }
 }

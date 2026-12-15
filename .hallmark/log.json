@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Catalogue",
+  "theme": "editorial",
+  "axes": "light/display-condensed/chromatic-merchant",
+  "hero": "stage",
+  "nav": "masthead",
+  "footer": "ink mast",
+  "imagery": "merchant photographs in hairline frames",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "stage-hero/ruled-index/shelf/promo-pair/split/marquee/countdown-well/tiles/ledger",
+  "sections": [
+   "hero",
+   "category index",
+   "product shelf",
+   "banners",
+   "split story",
+   "marquee",
+   "countdown",
+   "category tiles",
+   "features ledger",
+   "testimonials"
+  ],
+  "signature": "4px ink rule opening every section under Changa 800 heads",
+  "waived": [
+   "44c",
+   "49b"
+  ],
+  "prompt": "redesign src/views (Salla Twilight theme, Arabic RTL storefront)",
+  "date": "2026-12-15",
+  "mode": "build"
+ }
+]

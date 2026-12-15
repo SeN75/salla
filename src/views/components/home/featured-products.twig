@@ -14,10 +14,7 @@
             {% if component.subtitle %}<p class="section-subtitle">{{ component.subtitle }}</p>{% endif %}
         </div>
         {% if display_all and display_all != '#' %}
-            <a href="{{ display_all }}" class="link-more">
-                {{ trans('blocks.home.display_all') }}
-                <i class="sicon-keyboard_arrow_left rtl-flip"></i>
-            </a>
+            <a href="{{ display_all }}" class="link-more">{{ trans('blocks.home.display_all') }}</a>
         {% endif %}
     </div>
 

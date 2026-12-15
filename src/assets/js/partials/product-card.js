@@ -51,7 +51,7 @@ class WahaProductCard extends HTMLElement {
         if (p.is_out_of_stock) {
             list.push(`<span class="wpc-badge wpc-badge--muted">${this.t('pages.products.out_of_stock', 'نفدت الكمية')}</span>`);
         } else if (percent > 0) {
-            list.push(`<span class="wpc-badge wpc-badge--sale">-${salla.helpers.number(percent)}٪</span>`);
+            list.push(`<span class="wpc-badge wpc-badge--sale">${this.t('pages.products.discount', 'خصم')} <span class="num">${salla.helpers.number(percent)}٪</span></span>`);
         }
         const promo = p.preorder?.label || p.promotion_title;
         if (promo) list.push(`<span class="wpc-badge">${this.escape(promo)}</span>`);
@@ -95,41 +95,38 @@ class WahaProductCard extends HTMLElement {
 
         this.innerHTML = `
             <div class="wpc-media">
-                <a href="${p.url}" class="wpc-media__link" aria-label="${name}">
-                    <img src="${image}" alt="${this.escape(p.image?.alt || p.name)}" loading="lazy"
+                <a href="${p.url}" class="wpc-media__link" tabindex="-1" aria-hidden="true">
+                    <img src="${image}" alt="${this.escape(p.image?.alt || p.name)}" loading="lazy" width="600" height="750"
                          class="wpc-media__img ${isPlaceholder ? 'is-placeholder' : ''}">
                 </a>
                 ${this.badges()}
-                <salla-button shape="icon" fill="none" aria-label="wishlist"
-                              class="wpc-wishlist ${inWishlist ? 'is-added' : ''}" data-id="${p.id}"
-                              onclick="salla.wishlist.toggle(${p.id})">
-                    <i class="sicon-heart"></i>
-                </salla-button>
-                ${canAdd ? `
-                <div class="wpc-quick">
-                    <salla-add-product-button width="wide" product-id="${p.id}"
-                                              product-status="${p.status}" product-type="${p.type}">
-                        <i class="sicon-shopping-bag"></i>
-                        <span>${this.escape(this.addLabel())}</span>
-                    </salla-add-product-button>
-                </div>` : ''}
+                <button type="button" class="wpc-wishlist ${inWishlist ? 'is-added' : ''}" data-id="${p.id}"
+                        aria-label="${this.escape(this.t('pages.products.add_to_wishlist', 'أضف للمفضلة'))}"
+                        aria-pressed="${inWishlist ? 'true' : 'false'}">
+                    <i class="sicon-heart" aria-hidden="true"></i>
+                </button>
             </div>
             <div class="wpc-body">
-                ${p.rating?.stars ? `<div class="wpc-rating"><i class="sicon-star2"></i>${p.rating.stars}</div>` : ''}
                 <h3 class="wpc-title"><a href="${p.url}">${name}</a></h3>
                 ${p.subtitle ? `<p class="wpc-subtitle">${this.escape(p.subtitle)}</p>` : ''}
-                <div class="wpc-footer">
+                <div class="wpc-meta">
                     ${this.price()}
-                    ${canAdd ? `
-                    <salla-add-product-button class="wpc-add-mini" shape="icon" product-id="${p.id}"
-                                              product-status="${p.status}" product-type="${p.type}" aria-label="${this.escape(this.addLabel())}">
-                        <i class="sicon-shopping-bag"></i>
-                    </salla-add-product-button>` : ''}
+                    ${p.rating?.stars ? `<span class="wpc-rating"><i class="sicon-star2" aria-hidden="true"></i><span class="num">${p.rating.stars}</span></span>` : ''}
                 </div>
+                ${canAdd ? `
+                <salla-add-product-button class="wpc-add" width="wide" fill="outline" product-id="${p.id}"
+                                          product-status="${p.status}" product-type="${p.type}">
+                    ${this.escape(this.addLabel())}
+                </salla-add-product-button>` : ''}
             </div>`;
 
-        // تحديث فوري لشكل زر المفضلة دون انتظار رد الخادم
-        this.querySelector('.wpc-wishlist')?.addEventListener('click', e => e.currentTarget.classList.toggle('is-added'));
+        const wish = this.querySelector('.wpc-wishlist');
+        wish?.addEventListener('click', () => {
+            salla.wishlist.toggle(p.id);
+            // تحديث فوري لشكل الزر دون انتظار رد الخادم
+            const added = wish.classList.toggle('is-added');
+            wish.setAttribute('aria-pressed', added ? 'true' : 'false');
+        });
     }
 }
 

@@ -3,7 +3,10 @@
     "header": {
       "cart": "السلة",
       "open_menu": "فتح القائمة",
-      "skip_to_content": "تخطَّ إلى المحتوى"
+      "skip_to_content": "تخطَّ إلى المحتوى",
+      "search": "بحث",
+      "main_menu": "القائمة الرئيسية",
+      "close_menu": "إغلاق القائمة"
     },
     "footer": {
       "pages_links": "روابط مهمة",
@@ -15,8 +18,10 @@
       "display_all": "عرض الكل",
       "latest_products": "وصل حديثاً",
       "what_customers_say": "ماذا يقول عملاؤنا",
-      "limited_offer": "لفترة محدودة",
-      "shop_now": "تسوّق الآن"
+      "highlights": "أبرز ما في المتجر",
+      "pause": "إيقاف",
+      "play": "تشغيل",
+      "ends_in": "ينتهي العرض بعد"
     },
     "bottom_nav": {
       "home": "الرئيسية",
@@ -48,7 +53,9 @@
       "title": "الصفحة غير موجودة"
     },
     "products": {
-      "description": "وصف المنتج"
+      "description": "وصف المنتج",
+      "add_to_wishlist": "أضف للمفضلة",
+      "discount": "خصم"
     }
   }
 }

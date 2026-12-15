@@ -1,6 +1,5 @@
 {#
 | component.image       | string  |                         |
-| component.eyebrow     | ?string |                         |
 | component.title       | string  |                         |
 | component.description | ?string |                         |
 | component.button      | ?string |                         |
@@ -13,13 +12,10 @@
             <img src="{{ component.image }}" alt="{{ component.title }}" loading="lazy">
         </div>
         <div class="split-banner__content">
-            {% if component.eyebrow %}<span class="eyebrow">{{ component.eyebrow }}</span>{% endif %}
-            <h2 class="split-banner__title">{{ component.title }}</h2>
+            <h2 class="split-banner__title display">{{ component.title }}</h2>
             {% if component.description %}<p class="split-banner__desc">{{ component.description }}</p>{% endif %}
             {% if component.button and component.url %}
-                <a href="{{ component.url }}" class="btn btn--primary btn--lg">
-                    {{ component.button }} <i class="sicon-keyboard_arrow_left rtl-flip"></i>
-                </a>
+                <a href="{{ component.url }}" class="btn btn--outline btn--lg">{{ component.button }}</a>
             {% endif %}
         </div>
     </div>

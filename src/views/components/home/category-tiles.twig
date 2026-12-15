@@ -4,20 +4,22 @@
 | component.tiles[].title   | string  |      |
 | component.tiles[].caption | ?string |      |
 | component.tiles[].url     | ?string |      |
+
+  بطاقات التصنيفات: الأولى أكبر، والعنوان تحت الصورة لا فوقها.
 #}
 <section component-id="{{ componentId }}" class="s-block container">
     {% if component.title %}
         <div class="section-head"><h2 class="section-title">{{ component.title }}</h2></div>
     {% endif %}
-    <div class="category-tiles count-{{ component.tiles|length }}">
+    <div class="category-tiles count-{{ component.tiles|length > 5 ? 'many' : component.tiles|length }}">
         {% for tile in component.tiles %}
             <a href="{{ tile.url ?: '#' }}" class="category-tile">
-                <img src="{{ tile.image }}" alt="{{ tile.title }}" loading="lazy">
-                <span class="category-tile__shade"></span>
+                <span class="category-tile__frame">
+                    <img src="{{ tile.image }}" alt="{{ tile.title }}" loading="lazy">
+                </span>
                 <span class="category-tile__text">
                     <b class="category-tile__title">{{ tile.title }}</b>
-                    {% if tile.caption %}<small>{{ tile.caption }}</small>{% endif %}
-                    <span class="category-tile__cta">{{ trans('blocks.home.shop_now') }} <i class="sicon-keyboard_arrow_left rtl-flip"></i></span>
+                    {% if tile.caption %}<span class="category-tile__caption">{{ tile.caption }}</span>{% endif %}
                 </span>
             </a>
         {% endfor %}

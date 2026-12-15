@@ -4,8 +4,9 @@
   - الألوان والخط تأتي من إعدادات التاجر (features: color, fonts) عبر متغيرات CSS
   - كل صفحة تمدّ هذا الملف: {% extends "layouts.master" %} ثم {% block content %}
 #}
-{% set corners = theme.settings.get('corners', 'medium') %}
-{% set heading_font = theme.settings.get('heading_font', 'Reem Kufi') %}
+{% set heading_font = theme.settings.get('heading_font', 'Changa') %}
+{# الأوزان المتاحة لكل خط عناوين في Google Fonts: Changa و Noto Kufi تصل إلى 800، والبقية إلى 700 #}
+{% set heading_weight = heading_font in ['Changa', 'Noto Kufi Arabic'] ? 800 : 700 %}
 {% set bottom_nav = theme.settings.get('mobile_bottom_nav', true) %}
 <!DOCTYPE html>
 <html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
@@ -13,6 +14,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
     {{ theme.settings.set('placeholder', 'images/placeholder.svg') }}
 
     {# بطاقة المنتج المخصصة: تُحمَّل مبكراً حتى تستخدمها قوائم المنتجات بدل البطاقة الافتراضية #}
@@ -33,28 +35,26 @@
         <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
     {% endif %}
     <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
-    {% if heading_font != 'inherit' %}
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ heading_font|replace({' ': '+'}) }}:wght@500;700&display=swap">
-    {% endif %}
+    {# خط العناوين + نسخ للقراءة (الأوصاف والمقالات والاقتباسات) #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{% if heading_font != 'inherit' %}family={{ heading_font|replace({' ': '+'}) }}:wght@500;{{ heading_weight }}&{% endif %}family=Noto+Naskh+Arabic:wght@400;600&display=swap">
 
+    {# رموز التاجر: تُقرأ في tokens.css (لون التمييز = لون المتجر، خط الواجهة = خط المتجر) #}
     <style>
         :root {
             --font-main: '{{ theme.font.name ?? 'DINNextLTArabic-Regular' }}';
-            --font-display: {{ heading_font == 'inherit' ? 'var(--font-main)' : "'" ~ heading_font ~ "', var(--font-main)" }};
+            --font-display-face: {{ heading_font == 'inherit' ? 'var(--font-main)' : "'" ~ heading_font ~ "'" }};
+            --display-wt: {{ heading_font == 'inherit' ? 700 : heading_weight }};
             --color-primary: {{ theme.color.primary }};
-            --color-primary-dark: {{ theme.color.darker(0.15) }};
-            --color-primary-light: {{ theme.color.lighter(0.9) }};
             --color-primary-reverse: {{ theme.color.reverse_text }};
-            --radius: {{ corners == 'sharp' ? '2px' : (corners == 'round' ? '1rem' : '.5rem') }};
         }
     </style>
     {% hook 'head:end' %}
 </head>
-<body id="app" class="theme-waha {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ theme.settings.get('footer_is_dark', true) ? 'footer-is-dark' : 'footer-is-light' }} {{ theme.settings.get('show_ornaments', true) ? 'has-ornaments' : '' }} card-style-{{ theme.settings.get('card_style', 'hover') }} {{ bottom_nav ? 'has-bottom-nav' : '' }} {% hook 'body:classes' %}">
+<body id="app" class="theme-waha page-{{ page.slug|replace({'.': '-'}) }} {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ bottom_nav ? 'has-bottom-nav' : '' }} {% hook 'body:classes' %}">
 <a href="#main-content" class="skip-link">{{ trans('blocks.header.skip_to_content') }}</a>
-<noscript>لعرض المتجر بشكل كامل يرجى تفعيل JavaScript في المتصفح.</noscript>
+<noscript><p class="container py-2 text-sm">لعرض المتجر بشكل كامل يرجى تفعيل JavaScript في المتصفح.</p></noscript>
 
 <div class="app-inner flex flex-col min-h-screen">
     {% hook 'body:start' %}

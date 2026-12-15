@@ -7,10 +7,12 @@
 #}
 {% set count = component.banners|length %}
 <section component-id="{{ componentId }}" class="s-block container">
-    <div class="grid gap-4 {{ count == 1 ? 'grid-cols-1' : (count == 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2') }}">
+    <div class="promo-grid promo-grid--{{ count > 3 ? 'many' : count }}">
         {% for banner in component.banners %}
-            <a href="{{ banner.url ?: '#' }}" class="promo-banner {{ count == 1 ? 'promo-banner--wide' : '' }}">
-                <img src="{{ banner.image }}" alt="{{ banner.title }}" loading="lazy">
+            <a href="{{ banner.url ?: '#' }}" class="promo-banner">
+                <span class="promo-banner__frame">
+                    <img src="{{ banner.image }}" alt="{{ banner.title }}" loading="lazy">
+                </span>
                 {% if banner.title %}
                     <span class="promo-banner__title">{{ banner.title }}</span>
                 {% endif %}

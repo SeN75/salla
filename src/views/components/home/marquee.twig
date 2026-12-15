@@ -1,17 +1,22 @@
 {#
 | component.items[].text | string |                                  |
 | component.inverted     | bool   | خلفية بلون المتجر                |
+
+  شريط متحرك: لا يتحرك قبل تحميل السكربت، يتوقف عند المرور أو التركيز،
+  وله زر إيقاف ظاهر. ويبقى ثابتاً لمن فعّل "تقليل الحركة".
 #}
-<section component-id="{{ componentId }}" class="s-block s-block--flush marquee {{ component.inverted ? 'marquee--inverted' : '' }}" aria-label="highlights">
-    {# نكرر المحتوى مرتين حتى تكون الحركة متصلة بلا فراغ #}
-    <div class="marquee__track">
-        {% for round in 1..2 %}
-            <div class="marquee__group" {{ round == 2 ? 'aria-hidden="true"' : '' }}>
-                {% for item in component.items %}
-                    <span class="marquee__item">{{ item.text }}</span>
-                    <span class="marquee__star" aria-hidden="true"></span>
-                {% endfor %}
-            </div>
-        {% endfor %}
+<section component-id="{{ componentId }}" class="s-block s-block--flush marquee {{ component.inverted ? 'marquee--inverted' : '' }}" data-loop aria-label="{{ trans('blocks.home.highlights') }}">
+    <div class="marquee__viewport">
+        <div class="marquee__track">
+            {% for round in 1..2 %}
+                <div class="marquee__group" {{ round == 2 ? 'aria-hidden="true"' : '' }}>
+                    {% for item in component.items %}
+                        <span class="marquee__item">{{ item.text }}</span>
+                        <span class="marquee__mark" aria-hidden="true"></span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
     </div>
+    <button type="button" class="marquee__toggle" data-loop-toggle data-label-pause="{{ trans('blocks.home.pause') }}" data-label-play="{{ trans('blocks.home.play') }}">{{ trans('blocks.home.pause') }}</button>
 </section>

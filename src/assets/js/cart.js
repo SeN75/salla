@@ -31,7 +31,7 @@ class Cart extends BasePage {
         document.getElementById('free-shipping-bar')?.classList.toggle('hidden', isFree);
         document.getElementById('free-shipping-applied')?.classList.toggle('hidden', !isFree);
         const progress = box.querySelector('.progress__bar');
-        if (progress) progress.style.width = `${bar.percent}%`;
+        if (progress) progress.style.transform = `scaleX(${Math.min(100, Math.max(0, bar.percent)) / 100})`;
         const msg = document.getElementById('free-shipping-msg');
         if (msg) {
             msg.innerHTML = isFree

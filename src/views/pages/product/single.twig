@@ -23,10 +23,10 @@
     <div class="s-blocks-wrapper">{% hook 'product.single.before_product_info' %}</div>
 
     <div class="container pb-12">
-        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start" id="product-{{ product.id }}">
+        <div class="product-layout" id="product-{{ product.id }}">
 
             {# معرض الصور #}
-            <div class="product-gallery lg:sticky lg:top-28">
+            <div class="product-gallery">
                 <salla-slider type="thumbs" class="details-slider" id="details-slider-{{ product.id }}"
                               data-images='{{ product.images|json_encode }}'
                               loop="false" auto-height listen-to-thumbnails-option show-thumbs-controls="false">
@@ -34,7 +34,7 @@
                         {% for image in product.images %}
                             <div class="swiper-slide">
                                 {% if image.type == 'video' and image.video_url %}
-                                    <div class="aspect-square bg-sand flex items-center justify-center">
+                                    <div class="aspect-square bg-paper-2 flex items-center justify-center">
                                         {{ image.video_url|raw }}
                                     </div>
                                 {% else %}
@@ -49,7 +49,7 @@
                         <div slot="thumbs">
                             {% for image in product.images %}
                                 <div class="slide--one-fourth">
-                                    <img src="{{ image.url }}" alt="{{ image.alt ?: product.name }}" class="w-full h-full object-cover rounded" loading="lazy">
+                                    <img src="{{ image.url }}" alt="{{ image.alt ?: product.name }}" class="w-full h-full object-cover" loading="lazy">
                                 </div>
                             {% endfor %}
                         </div>
@@ -59,31 +59,31 @@
 
             {# معلومات المنتج #}
             <div class="product-info">
-                {% if product.promotion_title %}
-                    <span class="badge badge--accent mb-3">{{ product.promotion_title }}</span>
-                {% endif %}
-
-                <h1 class="text-2xl md:text-3xl font-bold leading-snug mb-3">{{ product.name }}</h1>
+                <h1 class="product-info__title page-title">{{ product.name }}</h1>
 
                 {% if product.subtitle %}
-                    <p class="text-muted mb-3">{{ product.subtitle }}</p>
+                    <p class="product-info__sub">{{ product.subtitle }}</p>
+                {% endif %}
+
+                {% if product.promotion_title %}
+                    <p class="mt-4"><span class="badge badge--accent">{{ product.promotion_title }}</span></p>
                 {% endif %}
 
                 {% if product.rating %}
-                    <div class="mb-4">
+                    <div class="mt-4">
                         <salla-rating-stars value="{{ product.rating.stars }}" reviews="{{ product.rating.count }}"></salla-rating-stars>
                     </div>
                 {% endif %}
 
-                <div class="product-price mb-6">
+                <div class="product-price">
                     {% if product.is_on_sale %}
-                        <span class="total-price product-price__current text-danger">{{ product.sale_price|money }}</span>
+                        <span class="total-price product-price__current is-sale">{{ product.sale_price|money }}</span>
                         <span class="before-price product-price__old">{{ product.regular_price|money }}</span>
                     {% else %}
                         <span class="total-price product-price__current">{{ product.starting_price ? product.starting_price|money : product.price|money }}</span>
                     {% endif %}
                     {% if product.is_taxable %}
-                        <small class="block text-muted mt-1">{{ trans('pages.products.tax_included') }}</small>
+                        <small class="product-price__tax">{{ trans('pages.products.tax_included') }}</small>
                     {% endif %}
                 </div>
 
@@ -97,7 +97,7 @@
                     {# على الجوال يثبت هذا الشريط أسفل الشاشة مع السعر #}
                     <div class="product-buy-bar flex items-stretch gap-3">
                         <div class="product-buy-bar__price lg:hidden">
-                            <span class="total-price font-bold {{ product.is_on_sale ? 'text-danger' : '' }}">{{ product.is_on_sale ? product.sale_price|money : (product.starting_price ? product.starting_price|money : product.price|money) }}</span>
+                            <span class="total-price {{ product.is_on_sale ? 'text-primary' : '' }}">{{ product.is_on_sale ? product.sale_price|money : (product.starting_price ? product.starting_price|money : product.price|money) }}</span>
                         </div>
                         {% if not product.is_out_of_stock and product.type != 'donating' %}
                             <salla-quantity-input max="{{ product.max_quantity }}" value="1" name="quantity"></salla-quantity-input>
@@ -124,26 +124,26 @@
 
                 {% if theme.settings.get('show_trust_badges', true) %}
                     <ul class="trust-row">
-                        <li><i class="sicon-shipping-fast rtl-flip"></i><span>{{ trans('blocks.trust.fast_shipping') }}</span></li>
-                        <li><i class="sicon-rotate"></i><span>{{ trans('blocks.trust.easy_returns') }}</span></li>
-                        <li><i class="sicon-check-circle"></i><span>{{ trans('blocks.trust.secure_payment') }}</span></li>
+                        <li><i class="sicon-shipping-fast rtl-flip" aria-hidden="true"></i><span>{{ trans('blocks.trust.fast_shipping') }}</span></li>
+                        <li><i class="sicon-rotate" aria-hidden="true"></i><span>{{ trans('blocks.trust.easy_returns') }}</span></li>
+                        <li><i class="sicon-check-circle" aria-hidden="true"></i><span>{{ trans('blocks.trust.secure_payment') }}</span></li>
                     </ul>
                 {% endif %}
 
                 <div class="flex items-center gap-3 mt-5">
-                    <salla-button shape="icon" fill="outline" color="light" aria-label="wishlist"
-                                  class="btn--wishlist" data-id="{{ product.id }}"
-                                  onclick="salla.wishlist.toggle('{{ product.id }}')">
-                        <i class="sicon-heart"></i>
-                    </salla-button>
+                    <button type="button" class="btn btn--outline btn--wishlist" data-id="{{ product.id }}"
+                            onclick="salla.wishlist.toggle('{{ product.id }}')">
+                        <i class="sicon-heart" aria-hidden="true"></i>
+                        <span>{{ trans('pages.products.add_to_wishlist') }}</span>
+                    </button>
                     <salla-social-share></salla-social-share>
                 </div>
 
                 <salla-installment price="{{ product.price }}" class="block mt-5"></salla-installment>
 
                 {% if product.description %}
-                    <div class="product-description mt-8">
-                        <h2 class="font-bold text-lg mb-3">{{ trans('pages.products.description') }}</h2>
+                    <div class="product-description">
+                        <h2 class="product-description__title">{{ trans('pages.products.description') }}</h2>
                         <div class="content-entry">{{ product.description|raw }}</div>
                     </div>
                 {% endif %}
@@ -157,16 +157,16 @@
 
     <div class="s-blocks-wrapper">{% hook 'product.single.before_customer_reviews' %}</div>
 
-    <div class="container pb-12">
+    <div class="container page-section">
         <salla-comments item-id="{{ product.id }}" type="product"></salla-comments>
     </div>
 
     <div class="s-blocks-wrapper">{% hook 'product.single.before_product_recommendations' %}</div>
 
-    <div class="container pb-16">
-        <salla-products-slider source="related" source-value="{{ product.id }}"
-                               block-title="{{ trans('pages.products.similar_products') }}"></salla-products-slider>
-    </div>
+    <section class="container page-section">
+        <div class="section-head"><h2 class="section-title">{{ trans('pages.products.similar_products') }}</h2></div>
+        <salla-products-slider source="related" source-value="{{ product.id }}" block-title=" "></salla-products-slider>
+    </section>
 
     <div class="s-blocks-wrapper">{% hook 'product.single.after_product_recommendations' %}</div>
 {% endblock %}
