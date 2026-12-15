@@ -1,0 +1,197 @@
+/*
+ * هوية واحة فوق ثيم سلة الرسمي (React).
+ * مادة "تحريرية": ورق دافئ وحبر شبه أسود، زوايا مربعة، بلا ظلال،
+ * وخط حبر سميك 4px يفتح كل قسم تحت عنوان بخط Changa 800.
+ * لون التاجر هو لون التمييز الوحيد.
+ * القاعدة: خصائص منطقية فقط (inline-start/end) حتى ينعكس التصميم بين العربية والإنجليزية.
+ */
+
+/* ---------- الصفحة ---------- */
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-inner {
+  background: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* ---------- العناوين ---------- */
+h1,
+h2,
+.s-block__title,
+.s-products-carousel__title,
+.s-testimonials__title,
+.s-blog__title,
+.mobile-page-title__text {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* التوقيع: خط حبر 4px فوق عنوان كل قسم في الرئيسية */
+.s-block__title,
+.s-products-carousel__title,
+.s-testimonials__title,
+.s-blog__title {
+  position: relative;
+  display: block;
+  padding-top: var(--space-md);
+  font-size: var(--text-section) !important;
+  line-height: 1.15;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    min-width: 4rem;
+    height: var(--rule-heavy);
+    background: var(--color-ink);
+    transform-origin: right;
+  }
+}
+
+[dir='ltr'] :is(.s-block__title, .s-products-carousel__title, .s-testimonials__title, .s-blog__title)::before {
+  transform-origin: left;
+}
+
+/* ---------- الأزرار ---------- */
+.btn {
+  border-radius: 0;
+  font-family: var(--font-body);
+  min-height: 48px;
+}
+
+.btn--primary,
+.btn.bg-primary {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* ---------- الهيدر: ورق، وخط حبر 4px تحته ---------- */
+.site-header__bar {
+  background: var(--color-paper);
+  border-bottom: var(--rule-heavy) solid var(--color-ink);
+
+  &.is-scrolled {
+    background: var(--color-paper);
+    border-bottom-color: var(--color-ink);
+    box-shadow: none;
+  }
+}
+
+.site-header__intro,
+.site-header__bullet {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* ---------- كرت المنتج: إطار شعري، بلا ظل، سعر بخط المتجر ---------- */
+.s-product-card-entry {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+}
+
+.s-product-card-image {
+  border-radius: 0 !important;
+  background: var(--color-paper-2);
+  overflow: hidden;
+
+  img {
+    border-radius: 0 !important;
+    transition: scale 900ms var(--ease-out);
+  }
+}
+
+.s-product-card-entry:hover .s-product-card-image img {
+  scale: 1.06;
+}
+
+.s-product-card-content-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-ink);
+
+  a {
+    background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat;
+    transition: background-size var(--dur-long) var(--ease-out);
+  }
+
+  a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.s-product-card-content-subtitle {
+  color: var(--color-muted);
+}
+
+.s-product-card-price,
+.s-product-card-sale-price {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.s-product-card-sale-price h4,
+.s-product-card-sale-price span {
+  color: var(--color-accent);
+}
+
+.s-product-card-promotion-title {
+  border-radius: 0;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+/* ---------- الفوتر: شريط حبر واحد ---------- */
+.store-footer {
+  background: var(--color-ink) !important;
+  color: var(--color-on-ink);
+
+  h3,
+  .text-gray-900 {
+    color: var(--color-on-ink) !important;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+  }
+
+  a {
+    color: var(--color-on-ink-muted);
+    transition: color var(--dur-short) var(--ease-out);
+  }
+
+  a:hover {
+    color: var(--color-on-ink);
+  }
+}
+
+/* ---------- عناصر عامة ---------- */
+.s-block {
+  scroll-margin-top: var(--header-h);
+}
