@@ -130,6 +130,17 @@
     {
       "type": "boolean",
       "icon": "sicon-toggle-off",
+      "label": "تفعيل الحركة (ظهور الأقسام عند التمرير وتفاعلات المرور)",
+      "description": "تتوقف تلقائياً لمن فعّل تقليل الحركة في جهازه.",
+      "id": "enable_animations",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
       "label": "إظهار مسار التنقل (Breadcrumbs) في الصفحات",
       "description": null,
       "id": "show_breadcrumbs",

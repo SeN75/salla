@@ -120,6 +120,8 @@ class WahaProductCard extends HTMLElement {
                 </salla-add-product-button>` : ''}
             </div>`;
 
+        window.wahaReveal?.(this);
+
         const wish = this.querySelector('.wpc-wishlist');
         wish?.addEventListener('click', () => {
             salla.wishlist.toggle(p.id);

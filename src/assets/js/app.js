@@ -2,6 +2,11 @@
  * السكربت العام للثيم — يُحمَّل في كل الصفحات.
  * SDK سلة (window.salla) يُحقن تلقائياً من المنصة، ونبدأ بعد salla.onReady.
  */
+import Motion from './partials/motion';
+
+// الحركة تبدأ فوراً مع تحميل الصفحة، دون انتظار SDK سلة
+new Motion();
+
 class App {
     constructor() {
         this.status = 'loading';
@@ -69,6 +74,10 @@ class App {
             document.querySelectorAll('[data-cart-count]').forEach(el => {
                 el.textContent = salla.helpers.number(summary.count);
                 el.classList.toggle('hidden', !summary.count);
+                // نبضة صغيرة على العدّاد عند التغيير
+                el.classList.remove('is-bump');
+                void el.offsetWidth;
+                el.classList.add('is-bump');
             });
         });
 

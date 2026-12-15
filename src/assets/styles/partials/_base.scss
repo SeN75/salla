@@ -18,9 +18,14 @@
     .section-title { font-size: var(--text-section); line-height: 1.15; max-width: 24ch; }
     .section-head {
         display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md) var(--space-xl);
-        padding-top: var(--space-lg); margin-bottom: var(--space-xl);
-        border-top: var(--rule-heavy) solid var(--color-ink);
+        position: relative; padding-top: var(--space-lg); margin-bottom: var(--space-xl);
     }
+    /* الخط السميك عنصر مستقل حتى يمكن رسمه بالحركة */
+    .section-head::before, .listing-head::before {
+        content: ""; position: absolute; top: 0; inset-inline: 0; height: var(--rule-heavy);
+        background: var(--color-ink); transform-origin: right;
+    }
+    [dir="ltr"] .section-head::before, [dir="ltr"] .listing-head::before { transform-origin: left; }
     .section-subtitle { margin-top: var(--space-xs); color: var(--color-muted); font-family: var(--font-read); font-size: var(--text-lead); max-width: 52ch; }
     .lead { font-family: var(--font-read); font-size: var(--text-lead); line-height: 1.75; max-width: 52ch; }
 

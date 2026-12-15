@@ -52,7 +52,7 @@
     </style>
     {% hook 'head:end' %}
 </head>
-<body id="app" class="theme-waha page-{{ page.slug|replace({'.': '-'}) }} {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ bottom_nav ? 'has-bottom-nav' : '' }} {% hook 'body:classes' %}">
+<body id="app" class="theme-waha page-{{ page.slug|replace({'.': '-'}) }} {{ theme.is_rtl ? 'is-rtl' : 'is-ltr' }} {{ bottom_nav ? 'has-bottom-nav' : '' }} {{ theme.settings.get('enable_animations', true) ? 'has-motion' : '' }} {% hook 'body:classes' %}">
 <a href="#main-content" class="skip-link">{{ trans('blocks.header.skip_to_content') }}</a>
 <noscript><p class="container py-2 text-sm">لعرض المتجر بشكل كامل يرجى تفعيل JavaScript في المتصفح.</p></noscript>
 

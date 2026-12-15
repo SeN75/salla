@@ -1,5 +1,6 @@
 /* Hallmark · shape: Catalogue (a shelf-led storefront, each section a ruled shelf) · genre: editorial · theme: Editorial (deal 3/3, seed arabic-right-to-left-storefront-theme-7725·70d4e27b·2026-12-15·r0) · redesign: full
  * hero: stage (text on 5 columns, the merchant's photograph framed on 7, nothing over the picture) · nav: masthead (logo, search and tools over a ruled menu row, a 4px ink rule under it) · footer: ink mast (the store name set large over two link columns, one dark band) · imagery: merchant photographs in hairline frames, no text over them · signature: the 4px ink rule that opens every section, under heads set in Changa 800
+ * motion: by request (the user asked for life and animation): scroll reveals, image wipes, drawn rules and underlines, ink-fill hovers; transform, opacity and clip-path only, off under reduced motion and by a theme switch
  * axes: light/display-condensed/chromatic-merchant · posture: restrained · contrast: pass · fold: pass · job: buy · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, a theme for every store category cannot name one product; carried it with the Arabic display face, the ruled category index set in type, and the merchant colour as the only accent */
 /* Hallmark · waive 44c · the page h1 is the hidden store name inside the masthead · the real hero is the merchant's first home section, which ends near 805px at 1440 */
@@ -7,6 +8,7 @@
 /* Hallmark · answered F4 · salla-add-product-button is the platform's buy button, drawn with the same ink recipe as .btn */
 /* Hallmark · answered F6 · the quote and countdown heads carry words, not figures; the countdown digits are tabular */
 /* Hallmark · answered F23 · Salla writes the title and meta description through the head hook of every page */
+/* Hallmark · dismissed 23 · the accent background on links is a 2px underline drawn with background-size, never a fill */
 /* Hallmark · dismissed 77 · the home sections render inside the .home-blocks wrapper; the home page carries ten of them */
 /* Hallmark · dismissed 25 · the feature, split and quote measures hold one or two sentences each, captions rather than running prose */
 /*
@@ -30,6 +32,7 @@
 @use 'partials/pages';
 @use 'partials/twilight';
 @use 'partials/identity';
+@use 'partials/motion';
 
 /* أي قواعد داخل @layer في الملفات أعلاه يضعها Tailwind في مكانها الصحيح */
 @tailwind base;

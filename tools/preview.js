@@ -39,7 +39,7 @@ Twig.extendFunction('link', () => '#');
 Twig.extendFunction('is_page', p => p === PAGE);
 Twig.extendFilter('cdn', v => v); Twig.extendFilter('asset', v => v);
 Twig.extendFilter('money', v => v + ' ر.س'); Twig.extendFilter('is_placeholder', () => false);
-const settings = {heading_font: 'Changa', mobile_bottom_nav: true, show_trust_badges: true,
+const settings = {heading_font: 'Changa', enable_animations: true, mobile_bottom_nav: true, show_trust_badges: true,
   header_is_sticky: true, announcement_enabled: true, announcement_text: 'إعلان المتجر يظهر هنا', show_breadcrumbs: true};
 const names = ['عباية كلاسيك بتطريز يدوي','عطر عود فاخر ١٠٠ مل','حقيبة جلد طبيعي','ساعة ذهبية نسائية','بخور ملكي','وشاح كشمير'];
 const PRODUCTS = names.map((name, i) => ({id: i+1, name, url: '#', status: 'sale', type: 'product', price: (i+2)*95, regular_price: (i+2)*95,
@@ -66,6 +66,7 @@ Twig.extend(T => {
 let html = renderFile(PAGE === 'product' ? 'pages.product.single' : 'pages.index');
 const css = fs.readFileSync(path.join(ROOT, 'public/app.css'), 'utf8').replace(/^\/\*![\s\S]*?\*\/\s*/, '').replace(/^@charset "UTF-8";\s*/, '');
 const cardJs = fs.readFileSync(path.join(ROOT, 'public/product-card.js'), 'utf8');
+const appJs = fs.readFileSync(path.join(ROOT, 'public/app.js'), 'utf8');
 const cards = n => `<div class="mock-grid">${PRODUCTS.slice(0, n).map(p => `<custom-salla-product-card product='${JSON.stringify(p).replace(/'/g, '&#39;')}'></custom-salla-product-card>`).join('')}</div>`;
 html = html.replace(/<link rel="stylesheet" href="app.css">/, `<style>${css}</style>`).replace(/<script[^>]*src=[^>]*><\/script>/g, '')
   .replace(/<salla-products-slider([^>]*)><\/salla-products-slider>/g, (m, a) => `<salla-products-slider${a}>${cards(4)}</salla-products-slider>`)
@@ -93,10 +94,12 @@ html = html.replace('</body>', `<script>
 window.salla = {config: {get: k => ({'theme.settings.placeholder': ''})[k], isGuest: () => true}, url: {asset: v => v, is_placeholder: () => false},
   lang: {get: k => ({'pages.cart.add_to_cart': 'أضف للسلة', 'pages.products.out_of_stock': 'نفدت الكمية'})[k] || k, onLoaded: () => {}},
   storage: {get: (k, d) => d}, helpers: {number: n => String(n).replace(/\\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])}, money: v => Number(v).toLocaleString('ar-SA') + ' ر.س', wishlist: {toggle(){}}};
+window.salla.onReady = () => {};
 window.app = {status: 'ready'};
+${appJs}
 ${cardJs}
 </script></body>`);
 if (PAGE === 'product') html = html.replace(/<salla-slider([^>]*class="details-slider[^>]*)>([\s\S]*?)<\/salla-slider>/, (m, a, inner) => `<div${a}>${inner.replace(/<div slot="thumbs">[\s\S]*$/, '')}</div>`);
-html = html.replace(/ loading="lazy"/g, '').replace(/(<salla-add-product-button(?![^>]*wpc-add)[^>]*>)\s*([^<]+?)\s*<\/salla-add-product-button>/g, (m, a, t) => `${a}<button type="submit" class="s-button-element">${t}</button></salla-add-product-button>`);
+html = html.replace('<html ', '<html class="js" ').replace(/ loading="lazy"/g, '').replace(/(<salla-add-product-button(?![^>]*wpc-add)[^>]*>)\s*([^<]+?)\s*<\/salla-add-product-button>/g, (m, a, t) => `${a}<button type="submit" class="s-button-element">${t}</button></salla-add-product-button>`);
 fs.writeFileSync(OUT, html);
 console.log('written', OUT, html.length);
